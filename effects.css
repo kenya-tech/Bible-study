@@ -1,0 +1,41 @@
+/* Page transitions and small animations. All switch off for "reduce motion". */
+@media (prefers-reduced-motion: no-preference) {
+  .page-section.active-section > * { animation: fx-forward .55s cubic-bezier(.2,.75,.2,1) both; }
+  body[data-dir="back"] .page-section.active-section > * { animation-name: fx-back; }
+  @keyframes fx-forward { from { opacity: 0; transform: translateX(48px) scale(.98); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+  @keyframes fx-back { from { opacity: 0; transform: translateX(-48px) scale(.98); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+
+  /* gold sweep across the top on every page change */
+  .fx-sweep { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 2000; pointer-events: none;
+    background: linear-gradient(90deg, #70458a, #d6b36e); transform-origin: left; animation: fx-sweep .7s ease forwards; }
+  @keyframes fx-sweep { 0% { transform: scaleX(0); opacity: 1; } 70% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+
+  /* cards rise into view while scrolling */
+  .fx-wait { opacity: 0; translate: 0 28px; }
+  .fx-in { transition: opacity .6s ease, translate .6s cubic-bezier(.2,.75,.2,1), transform .25s ease, box-shadow .25s ease; }
+
+  .bible-box, #topic-results .bible-verse, #bible-results .bible-verse, #bible-text > p { animation: fx-up .45s ease both; }
+  .bible-verse:nth-child(2) { animation-delay: .05s; } .bible-verse:nth-child(3) { animation-delay: .1s; }
+  .bible-verse:nth-child(4) { animation-delay: .15s; } .bible-verse:nth-child(n+5) { animation-delay: .2s; }
+  #prayers details[open] > .prayer-part { animation: fx-up .4s ease both; }
+  .pdf-dialog[open] { animation: fx-pop .3s cubic-bezier(.2,.9,.3,1.2) both; }
+  @keyframes fx-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes fx-pop { from { opacity: 0; transform: translateY(30px) scale(.94); } to { opacity: 1; transform: none; } }
+
+  .bento-card:active, .bible-verse:active, .bible-button:active, .pdf-fab:active { transform: scale(.97); }
+}
+
+/* Download button and dialog */
+.pdf-fab { position: fixed; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 999; border: 0; border-radius: 40px;
+  padding: 13px 18px; font: inherit; font-weight: 700; color: #fff; background: linear-gradient(130deg, #49205f, #70458a);
+  box-shadow: 0 12px 28px rgba(39,19,51,.35); cursor: pointer; }
+body.auth-locked .pdf-fab, body[data-section="public-chat"] .pdf-fab, body[data-section="membership"] .pdf-fab { display: none; }
+.pdf-dialog { width: min(420px, calc(100% - 32px)); box-sizing: border-box; border: 0; border-radius: 20px; padding: 22px; color: #271333; }
+.pdf-dialog::backdrop { background: rgba(20,10,29,.6); }
+.pdf-dialog h3 { margin: 0 0 6px; }
+.pdf-dialog label { display: block; font-size: 13px; font-weight: 700; margin: 12px 0 5px; }
+.pdf-dialog select { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 11px; border: 1px solid #e2d5ea; border-radius: 10px; }
+.pdf-dialog [hidden] { display: none; }
+.pdf-actions { display: flex; gap: 8px; margin-top: 18px; }
+.pdf-actions button { flex: 1; font: inherit; font-weight: 700; padding: 12px; border-radius: 10px; border: 1px solid #e2d5ea; background: #fff; color: #49205f; cursor: pointer; }
+.pdf-actions button.primary { background: #49205f; color: #fff; }
