@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#251033">
     <!-- Bump this (and version.json + the ?v= on CSS/JS) on every release.
          Open pages compare it with version.json and reload when it changes. -->
-    <meta name="app-version" content="2026.12.31-2">
+    <meta name="app-version" content="2026.12.31-3">
     <meta name="description" content="St. Monica LK3C Bible Study — faith, reflection, conversation and fellowship at Lower Kabete Campus.">
     <title>St. Monica LK3C | Bible Study</title>
     <link rel="icon" type="image/png" href="assets/emblem.png">
@@ -25,8 +25,8 @@
     </script>
     <link rel="apple-touch-icon" href="assets/emblem.png">
 
-    <link rel="stylesheet" href="style.css?v=2026.12.31-2">
-    <link rel="stylesheet" href="modern.css?v=2026.12.31-2">
+    <link rel="stylesheet" href="style.css?v=2026.12.31-3">
+    <link rel="stylesheet" href="modern.css?v=2026.12.31-3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -961,9 +961,9 @@
     }
 }
     </style>
-    <link rel="stylesheet" href="auth.css?v=2026.12.31-2">
-    <link rel="stylesheet" href="pages.css?v=2026.12.31-2">
-    <link rel="stylesheet" href="bible/bible.css?v=2026.12.31-2">
+    <link rel="stylesheet" href="auth.css?v=2026.12.31-3">
+    <link rel="stylesheet" href="pages.css?v=2026.12.31-3">
+    <link rel="stylesheet" href="bible/bible.css?v=2026.12.31-3">
 </head>
 
 <body class="auth-locked">
@@ -1762,42 +1762,10 @@
                     <p>Traditional prayers to guide our daily walk with God.</p>
                 </div>
 
-                <div class="prayer-grid">
-                    <article class="prayer-card">
-                        <span class="prayer-icon"><i data-lucide="cloud-sun"></i></span>
-                        <h3>Our Father</h3>
-                        <p>
-                            Our Father, who art in heaven, hallowed be thy name;
-                            thy kingdom come; thy will be done on earth as it is
-                            in heaven. Give us this day our daily bread; and
-                            forgive us our trespasses, as we forgive those who
-                            trespass against us; and lead us not into temptation,
-                            but deliver us from evil. Amen.
-                        </p>
-                    </article>
-
-                    <article class="prayer-card">
-                        <span class="prayer-icon"><i data-lucide="flower-2"></i></span>
-                        <h3>Hail Mary</h3>
-                        <p>
-                            Hail Mary, full of grace, the Lord is with thee.
-                            Blessed art thou among women, and blessed is the
-                            fruit of thy womb, Jesus. Holy Mary, Mother of God,
-                            pray for us sinners, now and at the hour of our
-                            death. Amen.
-                        </p>
-                    </article>
-
-                    <article class="prayer-card">
-                        <span class="prayer-icon"><i data-lucide="sparkles"></i></span>
-                        <h3>Glory Be</h3>
-                        <p>
-                            Glory be to the Father, and to the Son, and to the
-                            Holy Spirit, as it was in the beginning, is now, and
-                            ever shall be, world without end. Amen.
-                        </p>
-                    </article>
-                </div>
+                <input id="prayer-search" class="prayer-search" type="search"
+                       placeholder="Search prayers, e.g. rosary, cross, contrition" aria-label="Search prayers">
+                <div class="prayer-grid"></div>
+                <p id="prayer-empty" hidden>No prayer matches that search.</p>
 
                 <a class="next-step" href="#story" onclick="showSection('story'); return false;">
                     <span class="next-step-body">
@@ -2008,9 +1976,10 @@
 
     <!-- FIREBASE AND WEBSITE LOGIC -->
     <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-    <script src="modern.js?v=2026.12.31-2" defer></script>
-    <script type="module" src="script.js?v=2026.12.31-2"></script>
-    <script type="module" src="bible/bible.js?v=2026.12.31-2"></script>
+    <script src="modern.js?v=2026.12.31-3" defer></script>
+    <script type="module" src="script.js?v=2026.12.31-3"></script>
+    <script type="module" src="bible/bible.js?v=2026.12.31-3"></script>
+    <script type="module" src="prayers.js?v=2026.12.31-3"></script>
 
 </body>
 </html>

@@ -25,3 +25,16 @@
 .bible-note { color: #75657d; font-size: 13px; line-height: 1.7; }
 .bible-help { background: #fff4f4; border: 1px solid #efc4c4; border-radius: 14px; padding: 16px; line-height: 1.7; }
 #topic-results details summary { cursor: pointer; font-weight: 700; color: #49205f; margin: 10px 0; }
+
+/* Prayers: search box and fold-out cards */
+#prayers .prayer-search { position: relative; z-index: 1; display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 14px 16px; margin-bottom: 16px; border: 1px solid #e2d5ea; border-radius: 14px; background: #fff; color: #271333; }
+#prayers .prayer-card[hidden] { display: none; }
+#prayers .prayer-card { text-align: left; align-self: start; }
+#prayers .prayer-long { grid-column: 1 / -1; }
+#prayers .prayer-card summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; list-style: none; }
+#prayers .prayer-card summary::-webkit-details-marker { display: none; }
+#prayers .prayer-card summary::after { content: "+"; font-size: 24px; color: #8a5aa5; }
+#prayers .prayer-card details[open] summary::after { content: "\2212"; }
+#prayers .prayer-card summary h3 { margin: 0; }
+#prayers .prayer-card h4 { color: #49205f; margin: 18px 0 6px; }
+#prayers .prayer-part p { margin: 6px 0; text-align: left; }
