@@ -250,6 +250,7 @@ document.querySelectorAll(".back-to-choice").forEach(button => {
 // ======================================================
 
 const PROTECTED_SECTIONS = new Set([
+  "bible",
   "story",
   "questions",
   "prayers",

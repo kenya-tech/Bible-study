@@ -21,6 +21,8 @@ chat with the community.
 
 - **Member accounts:** sign up with a phone number and password, and choose a
   Bible study group.
+- **Holy Bible:** read all 73 books, search names and words, and explore topics
+  (Catholic Public Domain Version, from scrollmapper/bible_databases).
 - **Weekly story:** a real-life story paired with Scripture for reflection.
 - **Reflection questions:** prompts for group discussion.
 - **Catholic prayers:** Our Father, Hail Mary and Glory Be.

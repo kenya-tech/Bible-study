@@ -1,0 +1,27 @@
+/* Bible page */
+.bible-wrap { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; color: #271333; }
+.bible-wrap [hidden] { display: none !important; }
+.bible-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+.bible-tabs button, .bible-button, .bible-chip {
+  font: inherit; font-weight: 700; cursor: pointer; border: 1px solid #e2d5ea;
+  background: #fff; color: #49205f; border-radius: 12px; padding: 11px 14px; }
+.bible-tabs button[aria-selected="true"], .bible-button.primary { background: #49205f; color: #fff; border-color: #49205f; }
+.bible-button:disabled { opacity: .4; cursor: default; }
+.bible-box { background: #fff; border: 1px solid #eae0ef; border-radius: 18px; padding: 18px; box-shadow: 0 14px 40px rgba(39,19,51,.07); }
+.bible-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.bible-row input, .bible-row select { flex: 1 1 180px; min-width: 0; font: inherit; font-size: 16px; padding: 12px; border: 1px solid #e2d5ea; border-radius: 12px; background: #fcfaff; color: #271333; }
+.bible-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.bible-chip { padding: 7px 11px; font-size: 12px; border-radius: 30px; background: #f5eff9; }
+#bible-text p { font-size: 17px; line-height: 1.85; margin: 8px 0; }
+#bible-text sup { color: #8a5aa5; font-weight: 700; }
+#bible-text .bible-mark { background: #fbf0d5; border-radius: 8px; padding: 4px 8px; }
+.bible-pager { display: flex; justify-content: space-between; margin-top: 16px; }
+.bible-verse { display: block; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  background: #fcfaff; border: 1px solid #eee4f4; border-left: 3px solid #d6b36e; border-radius: 10px; padding: 12px 14px; margin: 8px 0; }
+.bible-verse strong { display: block; color: #49205f; font-size: 13px; margin-bottom: 4px; }
+.bible-verse span { line-height: 1.7; }
+.bible-verse mark { background: #f6e3b4; color: inherit; border-radius: 3px; }
+.bible-summary { font-weight: 700; }
+.bible-note { color: #75657d; font-size: 13px; line-height: 1.7; }
+.bible-help { background: #fff4f4; border: 1px solid #efc4c4; border-radius: 14px; padding: 16px; line-height: 1.7; }
+#topic-results details summary { cursor: pointer; font-weight: 700; color: #49205f; margin: 10px 0; }

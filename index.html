@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#251033">
     <!-- Bump this (and version.json + the ?v= on CSS/JS) on every release.
          Open pages compare it with version.json and reload when it changes. -->
-    <meta name="app-version" content="2026.11.27-4">
+    <meta name="app-version" content="2026.12.31-1">
     <meta name="description" content="St. Monica LK3C Bible Study — faith, reflection, conversation and fellowship at Lower Kabete Campus.">
     <title>St. Monica LK3C | Bible Study</title>
     <link rel="icon" type="image/png" href="assets/emblem.png">
@@ -25,8 +25,8 @@
     </script>
     <link rel="apple-touch-icon" href="assets/emblem.png">
 
-    <link rel="stylesheet" href="style.css?v=2026.11.27-4">
-    <link rel="stylesheet" href="modern.css?v=2026.11.27-4">
+    <link rel="stylesheet" href="style.css?v=2026.12.31-1">
+    <link rel="stylesheet" href="modern.css?v=2026.12.31-1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -961,8 +961,9 @@
     }
 }
     </style>
-    <link rel="stylesheet" href="auth.css?v=2026.11.27-4">
-    <link rel="stylesheet" href="pages.css?v=2026.11.27-4">
+    <link rel="stylesheet" href="auth.css?v=2026.12.31-1">
+    <link rel="stylesheet" href="pages.css?v=2026.12.31-1">
+    <link rel="stylesheet" href="bible/bible.css?v=2026.12.31-1">
 </head>
 
 <body class="auth-locked">
@@ -983,6 +984,7 @@
 
             <nav class="main-nav" id="main-nav" aria-label="Main">
                 <a href="#home" data-nav="home" onclick="showSection('home'); return false;"><i data-lucide="house"></i><span>Home</span></a>
+                <a href="#bible" data-nav="bible" onclick="showSection('bible'); return false;"><i data-lucide="book"></i><span>Bible</span></a>
                 <a href="#story" data-nav="story" onclick="showSection('story'); return false;"><i data-lucide="book-open"></i><span>Story</span></a>
                 <a href="#questions" data-nav="questions" onclick="showSection('questions'); return false;"><i data-lucide="messages-square"></i><span>Questions</span></a>
                 <a href="#prayers" data-nav="prayers" onclick="showSection('prayers'); return false;"><i data-lucide="hand-heart"></i><span>Prayers</span></a>
@@ -997,6 +999,7 @@
     <!-- MOBILE TAB BAR -->
     <nav class="tab-bar" aria-label="Main (mobile)">
         <a href="#home" data-nav="home" onclick="showSection('home'); return false;"><i data-lucide="house"></i><span>Home</span></a>
+        <a href="#bible" data-nav="bible" onclick="showSection('bible'); return false;"><i data-lucide="book"></i><span>Bible</span></a>
         <a href="#story" data-nav="story" onclick="showSection('story'); return false;"><i data-lucide="book-open"></i><span>Story</span></a>
         <a href="#questions" data-nav="questions" onclick="showSection('questions'); return false;"><i data-lucide="messages-square"></i><span>Questions</span></a>
         <a href="#prayers" data-nav="prayers" onclick="showSection('prayers'); return false;"><i data-lucide="hand-heart"></i><span>Prayers</span></a>
@@ -1065,6 +1068,13 @@
                         <strong>Bible study story</strong>
                         <span class="bento-text">A real-life story paired with Scripture to guide our reflection.</span>
                         <span class="bento-link">Start reading <i data-lucide="arrow-right"></i></span>
+                    </button>
+
+                    <button type="button" class="bento-card" onclick="showSection('bible')">
+                        <span class="bento-icon"><i data-lucide="book"></i></span>
+                        <strong>Holy Bible</strong>
+                        <span class="bento-text">Read, search names and explore topics.</span>
+                        <span class="bento-link">Open <i data-lucide="arrow-right"></i></span>
                     </button>
 
                     <button type="button" class="bento-card" onclick="showSection('questions')">
@@ -1800,6 +1810,71 @@
             </div>
         </section>
 
+        <!-- BIBLE -->
+        <section id="bible" class="page-section">
+            <div class="section-container">
+                <div class="section-heading">
+                    <span class="section-label">THE WORD</span>
+                    <h2>Holy Bible</h2>
+                    <p>Read all 73 books, search names and words, or explore what Scripture says about what you are facing.</p>
+                </div>
+                <div class="bible-wrap">
+
+                <div class="bible-tabs" role="tablist">
+                    <button type="button" role="tab" data-bible-tab="read" aria-selected="true">Read</button>
+                    <button type="button" role="tab" data-bible-tab="search" aria-selected="false">Search</button>
+                    <button type="button" role="tab" data-bible-tab="topic" aria-selected="false">Topics</button>
+                </div>
+                <p id="bible-status" class="bible-note" role="status"></p>
+
+                <div class="bible-box" data-bible-panel="read">
+                    <div class="bible-row">
+                        <select id="bible-book" aria-label="Book"></select>
+                        <select id="bible-chapter" aria-label="Chapter"></select>
+                    </div>
+                    <div id="bible-text"></div>
+                    <div class="bible-pager">
+                        <button type="button" class="bible-button" id="bible-prev">&lsaquo; Previous</button>
+                        <button type="button" class="bible-button" id="bible-next">Next &rsaquo;</button>
+                    </div>
+                </div>
+
+                <div class="bible-box" data-bible-panel="search" hidden>
+                    <form id="bible-search-form" class="bible-row">
+                        <input id="bible-query" type="search" placeholder="A name or word, e.g. Ruth" aria-label="Name or word">
+                        <select id="bible-filter" aria-label="Where to search">
+                            <option value="all">Whole Bible</option>
+                            <option value="ot">Old Testament</option>
+                            <option value="nt">New Testament</option>
+                        </select>
+                        <button type="submit" class="bible-button primary">Search</button>
+                    </form>
+                    <div class="bible-chips">
+                        <button type="button" class="bible-chip" data-name="Mary">Mary</button>
+                        <button type="button" class="bible-chip" data-name="Joseph">Joseph</button>
+                        <button type="button" class="bible-chip" data-name="Peter">Peter</button>
+                        <button type="button" class="bible-chip" data-name="Ruth">Ruth</button>
+                        <button type="button" class="bible-chip" data-name="David, Jonathan">David, Jonathan</button>
+                    </div>
+                    <p class="bible-note">Separate names with a comma to find verses that mention all of them. Tap a verse to read its chapter.</p>
+                    <div id="bible-results" aria-live="polite"></div>
+                </div>
+
+                <div class="bible-box" data-bible-panel="topic" hidden>
+                    <form id="topic-form" class="bible-row">
+                        <input id="topic-query" type="text" placeholder="What is on your heart? e.g. I am stressed about exams" aria-label="Your topic">
+                        <button type="submit" class="bible-button primary">Explore</button>
+                    </form>
+                    <div id="topic-chips" class="bible-chips"></div>
+                    <p class="bible-note">This matches your words to topics and verses on your device. It is a study aid, not AI or spiritual counselling.</p>
+                    <div id="topic-results" aria-live="polite"></div>
+                </div>
+
+                <p class="bible-note">Text: Catholic Public Domain Version. Psalm numbers may be one lower than in other Bibles.</p>
+                </div>
+            </div>
+        </section>
+
         <!-- PUBLIC CHAT -->
         <section id="public-chat" class="page-section">
             <div class="section-container">
@@ -1918,6 +1993,7 @@
             </div>
             <p>Read. Reflect. Pray. Connect.</p>
             <nav class="footer-links" aria-label="Footer">
+                <a href="#bible" onclick="showSection('bible'); return false;">Bible</a>
                 <a href="#story" onclick="showSection('story'); return false;">Story</a>
                 <a href="#questions" onclick="showSection('questions'); return false;">Questions</a>
                 <a href="#prayers" onclick="showSection('prayers'); return false;">Prayers</a>
@@ -1932,8 +2008,9 @@
 
     <!-- FIREBASE AND WEBSITE LOGIC -->
     <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-    <script src="modern.js?v=2026.11.27-4" defer></script>
-    <script type="module" src="script.js?v=2026.11.27-4"></script>
+    <script src="modern.js?v=2026.12.31-1" defer></script>
+    <script type="module" src="script.js?v=2026.12.31-1"></script>
+    <script type="module" src="bible/bible.js?v=2026.12.31-1"></script>
 
 </body>
 </html>
