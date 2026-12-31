@@ -144,6 +144,50 @@ function topBooks(hits) {
     .map(([b, n]) => `${books[b][0]} (${n})`).join(", ");
 }
 
+/* ---------- go to a reference: "Proverbs 27", "Prov 27:17", "1 Cor 13:4-7" ---------- */
+// short forms that are not simply the start of the book's name
+const SHORT = { gn: "genesis", dt: "deuteronomy", jdg: "judges", jgs: "judges", ps: "psalms", psalm: "psalms", pss: "psalms", prv: "proverbs", pr: "proverbs",
+  qoheleth: "ecclesiastes", songofsongs: "songofsolomon", canticles: "songofsolomon", ecclesiasticus: "sirach", ben: "sirach",
+  mt: "matthew", mk: "mark", mr: "mark", lk: "luke", jn: "john", jhn: "john", phil: "philippians", phlm: "philemon", jas: "james",
+  revelation: "revelationofjohn", apocalypse: "revelationofjohn", rv: "revelationofjohn",
+  "1jn": "1john", "2jn": "2john", "3jn": "3john" };
+
+function findBook(typed) {
+  let key = typed.toLowerCase()
+    .replace(/^(iii|third|3rd)\s+/, "3").replace(/^(ii|second|2nd)\s+/, "2").replace(/^(i|first|1st)\s+/, "1")
+    .replace(/[^a-z0-9]/g, "");
+  key = SHORT[key] || key;
+  const names = books.map(b => b[0].toLowerCase().replace(/[^a-z0-9]/g, ""));
+  const exact = names.indexOf(key);
+  if (exact >= 0) return exact;
+  return key.replace(/^\d/, "").length >= 3 ? names.findIndex(n => n.startsWith(key)) : -1;
+}
+
+// returns true when the input was a reference and has been handled
+function openReference(input) {
+  const m = input.trim().match(/^((?:[1-3]|i{1,3}|1st|2nd|3rd|first|second|third)?\s*[a-z][a-z .]*?)\.?\s*(\d+)(?:\s*[:.v ]\s*(\d+)(?:\s*-\s*\d+)?)?$/i);
+  if (!m) return false;
+  const b = findBook(m[1].trim());
+  if (b < 0) return false;
+  const [name, chapters] = books[b];
+  let chapter = +m[2], verse = +(m[3] || 0);
+  if (chapters.length === 1 && !m[3]) { verse = chapter; chapter = 1; } // "Jude 5"
+  const out = $("bible-results");
+  if (!chapters[chapter - 1] || verse > chapters[chapter - 1].length) {
+    out.replaceChildren(el("p", chapters[chapter - 1]
+      ? `${name} ${chapter} has ${chapters[chapter - 1].length} verses.`
+      : `${name} has ${chapters.length} chapter${chapters.length === 1 ? "" : "s"}.`));
+    return true;
+  }
+  out.replaceChildren();
+  goTo(b, chapter - 1, verse);
+  if (name === "Psalms") {
+    $("bible-text").querySelector("h3").after(el("p", "Looking for a psalm from another Bible? Its number is often one lower here (the usual Psalm 23 is 22).", "bible-note"));
+  }
+  if (!verse) $("bible-text").scrollIntoView();
+  return true;
+}
+
 /* ---------- search names and words ---------- */
 // "Ruth" finds Ruth. "David, Jonathan" finds verses naming both.
 function search(input) {
@@ -168,7 +212,8 @@ function search(input) {
 $("bible-search-form").onsubmit = async e => {
   e.preventDefault();
   await load();
-  if (books) search($("bible-query").value);
+  const input = $("bible-query").value;
+  if (books && !openReference(input)) search(input);
 };
 section.querySelectorAll("[data-name]").forEach(chip => chip.onclick = () => {
   $("bible-query").value = chip.dataset.name;
