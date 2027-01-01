@@ -26,7 +26,7 @@ chat with the community.
 - **Weekly story:** a real-life story paired with Scripture for reflection.
 - **Reflection questions:** prompts for group discussion.
 - **Catholic prayers:** Our Father, Hail Mary and Glory Be.
-- **Charity giving:** an M-Pesa prompt page, switched on once the server in
+- **Website support:** an M-Pesa prompt page, switched on once the server in
   [`server/`](server/README.md) is deployed.
 - **Public chat:** a real-time community conversation with replies and reactions.
 - **Bible study groups:** live member counts for each group.

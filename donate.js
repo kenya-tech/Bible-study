@@ -1,4 +1,4 @@
-// Charity giving by M-Pesa STK push. The browser only sends the amount and phone
+// Website support by M-Pesa STK push. The browser only sends the amount and phone
 // number; the Safaricom keys stay in the server (see server/README.md).
 import { getAuth } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
 
@@ -38,9 +38,9 @@ amount.addEventListener("input", mark);
 
 if (!enabled) {
   button.disabled = true;
-  say("M-Pesa giving is not switched on yet. Please check back soon.");
+  say("M-Pesa support is not switched on yet. Please check back soon.");
 } else if (!LIVE) {
-  say("Test mode: this is not a real gift.");
+  say("Test mode: this is not a real payment.");
 }
 
 async function call(path, body) {
@@ -80,7 +80,7 @@ form.addEventListener("submit", async event => {
     say("Check your phone and enter your M-Pesa PIN. Never type your PIN on this website.");
     const result = await waitForResult(id);
     if (result.state === "paid") {
-      say("Thank you. Your gift was received. God bless you.", "success");
+      say("Thank you for supporting the website. God bless you.", "success");
       form.reset();
       mark();
     } else if (result.state === "failed") {

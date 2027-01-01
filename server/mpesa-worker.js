@@ -1,4 +1,4 @@
-// M-Pesa STK push server for the charity page (Cloudflare Worker).
+// M-Pesa STK push server for the website support page (Cloudflare Worker).
 // No secrets live in this file: set them in the Worker's settings (see README.md).
 
 const lastRequest = new Map(); // best-effort cooldown per member
@@ -103,8 +103,8 @@ async function donate(env, url, body, uid, reply) {
     PartyB: till ? env.TILL_NUMBER : env.SHORTCODE,
     PhoneNumber: body.phone,
     CallBackURL: `${url.origin}/callback`,
-    AccountReference: env.ACCOUNT_REFERENCE || "Charity",
-    TransactionDesc: "Charity"
+    AccountReference: env.ACCOUNT_REFERENCE || "Website",
+    TransactionDesc: "Website"
   });
 
   if (result.ResponseCode !== "0") {
