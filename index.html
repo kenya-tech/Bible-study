@@ -4,42 +4,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#0c0716">
-    <meta name="app-version" content="2027.01.02-1">
+    <meta name="theme-color" content="#040b14">
+    <meta name="app-version" content="2027.01.02-2">
     <meta name="description" content="St. Monica LK3C: Scripture, study, prayer and community at Lower Kabete Campus.">
     <title>St. Monica LK3C</title>
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" type="image/png" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/apple-180.png">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
-    <link rel="stylesheet" href="app.css?v=2027.01.02-1">
+
+    <link rel="stylesheet" href="app.css?v=2027.01.02-2">
 </head>
-<body class="page-landing">
+<body class="page-landing" data-page="gate">
     <script>
         // Addresses from the old one-page site still work.
         (function () {
             var old = { bible: "bible.html", story: "study.html", questions: "study.html#questions", prayers: "prayers.html",
                         "public-chat": "chat.html", membership: "account.html", give: "support.html" };
-            if (/[?&]testgiving/.test(location.search)) location.replace("support.html?testgiving");
+            if (/[?&]testgiving/.test(location.search) && location.search.indexOf("next=") < 0) location.replace("support.html?testgiving");
             else if (old[location.hash.slice(1)]) location.replace(old[location.hash.slice(1)]);
+            try {
+                if (localStorage.getItem("stmonica-signed-in")) {
+                    document.documentElement.classList.add("auth-pending");
+                    setTimeout(function () { document.documentElement.classList.remove("auth-pending"); }, 8000);
+                }
+            } catch (e) {}
         })();
     </script>
-    <main class="lp">
-        <canvas class="lp-sky" aria-hidden="true"></canvas>
-        <div class="lp-emblem">
-            <span class="lp-ring lp-ring-1" aria-hidden="true"></span>
-            <span class="lp-ring lp-ring-2" aria-hidden="true"></span>
-            <span class="lp-disc"><img src="assets/emblem.png" alt="St. Monica LK3C emblem" width="150" height="150"></span>
+    <div class="app-splash" aria-hidden="true"><img src="assets/emblem.png" alt="" width="120" height="120"></div>
+<main class="gate">
+    <canvas class="lp-sky" aria-hidden="true"></canvas>
+    <section id="membership" class="glass">
+        <img class="glass-logo" src="assets/emblem.png" alt="St. Monica LK3C emblem" width="104" height="104">
+        <h1>St. Monica <em>LK3C</em></h1>
+
+        <div id="gate-enter" hidden>
+            <p class="glass-hello">Welcome back<span data-first-name></span></p>
+            <a class="glass-submit" href="home.html">Enter <i data-lucide="arrow-right"></i></a>
         </div>
-        <p class="lp-kicker">St. Monica LK3C</p>
-        <h1>Come and grow<br>in the Word.</h1>
-        <p class="lp-verse">“Your word is a lamp to my feet.” <small>Psalm 119:105</small></p>
-        <a class="lp-enter" href="home.html">Enter</a>
-    </main>
+
+        <div id="membership-forms">
+            <div class="glass-tabs" role="tablist" aria-label="Account">
+                <button type="button" id="switch-to-login-btn" role="tab">Sign in</button>
+                <button type="button" id="switch-to-register-btn" role="tab">Create account</button>
+            </div>
+
+            <form id="membership-login-form" onsubmit="return false">
+                <label class="glass-field"><i data-lucide="phone"></i><input type="tel" id="login-member-phone" placeholder="Phone number" aria-label="Phone number" autocomplete="tel" maxlength="20" required></label>
+                <div class="glass-field"><i data-lucide="lock"></i><input type="password" id="login-member-password" placeholder="Password" aria-label="Password" autocomplete="current-password" required><button type="button" class="signin-reveal" data-reveal="login-member-password" aria-label="Show password"><i data-lucide="eye"></i></button></div>
+                <button type="submit" id="membership-login-submit" class="glass-submit">Sign in <i data-lucide="arrow-right"></i></button>
+                <p id="membership-login-message" class="glass-message" role="status" aria-live="polite"></p>
+            </form>
+
+            <form id="membership-form" onsubmit="return false" hidden>
+                <label class="glass-field"><i data-lucide="user-round"></i><input type="text" id="member-full-name" placeholder="Full name" aria-label="Full name" autocomplete="name" minlength="2" maxlength="80" required></label>
+                <label class="glass-field"><i data-lucide="phone"></i><input type="tel" id="member-phone" placeholder="Phone number" aria-label="Phone number" autocomplete="tel" maxlength="20" required></label>
+                <div class="glass-field"><i data-lucide="lock"></i><input type="password" id="member-password" placeholder="Password (6 or more)" aria-label="Password" autocomplete="new-password" minlength="6" required><button type="button" class="signin-reveal" data-reveal="member-password" aria-label="Show password"><i data-lucide="eye"></i></button></div>
+                <label class="glass-field"><i data-lucide="users"></i>
+                    <select id="member-group" aria-label="Bible study group" required>
+                        <option value="">Choose your group</option>
+                        <option value="charles-lwanga">St. Charles Lwanga</option>
+                        <option value="st-williams">St. Williams</option>
+                        <option value="st-camillas">St. Camillas</option>
+                        <option value="mathias-mulumba">St. Mathias Mulumba</option>
+                        <option value="st-vincent">St. Vincent</option>
+                    </select>
+                </label>
+                <button type="submit" id="membership-submit" class="glass-submit">Create account <i data-lucide="arrow-right"></i></button>
+                <p id="membership-message" class="glass-message" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+    <nav class="gate-links" aria-label="Find us">
+        <a href="https://wa.me/254797147255?text=Hello%20St.%20Monica%20LK3C" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i data-lucide="message-circle"></i></a>
+        <a href="https://youtube.com/@st.monicacatholiccommunity4639?si=_MJRL7lrXqavxk1B" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i data-lucide="youtube"></i></a>
+    </nav>
+</main>
+
     <script src="vendor/lucide.min.js"></script>
-    <script src="modern.js?v=2027.01.02-1" defer></script>
-    <script type="module" src="app.js?v=2027.01.02-1"></script>
-    <script type="module" src="landing.js?v=2027.01.02-1"></script>
+    <script src="modern.js?v=2027.01.02-2" defer></script>
+    <script type="module" src="script.js?v=2027.01.02-2"></script>
+    <script type="module" src="app.js?v=2027.01.02-2"></script>
+    <script type="module" src="landing.js?v=2027.01.02-2"></script>
 </body>
 </html>

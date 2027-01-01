@@ -6,7 +6,7 @@ To publish a release, change VERSION first. No packages are needed.
 """
 import pathlib
 
-VERSION = "2027.01.02-1"
+VERSION = "2027.01.02-2"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # key: (file, short name, page title, needs sign-in, extra scripts)
@@ -19,15 +19,12 @@ PAGES = {
     "community": ("community.html", "Community", "Community", True, []),
     "chat": ("chat.html", "Chat", "Live Chat", True, []),
     "support": ("support.html", "Support", "Support this website", True, ["donate.js"]),
-    "account": ("account.html", "Account", "Account", False, []),
+    "account": ("account.html", "Account", "Account", True, []),
 }
 NAV = ["bible", "study", "reflections", "prayers", "community", "chat"]
 TABS = [("home", "house"), ("bible", "book"), ("study", "book-open"), ("prayers", "hand-heart")]
 MORE = [("reflections", "sparkles"), ("community", "users"), ("chat", "messages-square"),
         ("support", "heart"), ("account", "circle-user-round")]
-FONTS = ("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700"
-         "&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap")
-
 
 def head(title, styles):
     css = "".join(f'\n    <link rel="stylesheet" href="{s}?v={VERSION}">' for s in styles)
@@ -37,15 +34,14 @@ def head(title, styles):
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#0c0716">
+    <meta name="theme-color" content="#040b14">
     <meta name="app-version" content="{VERSION}">
     <meta name="description" content="St. Monica LK3C: Scripture, study, prayer and community at Lower Kabete Campus.">
     <title>{title}</title>
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" type="image/png" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/apple-180.png">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="{FONTS}">{css}
+{css}
 </head>'''
 
 
@@ -68,8 +64,6 @@ def page(key):
     body = (ROOT / "src/pages" / f"{key}.html").read_text()
     crumbs = '<a href="home.html">Home</a>' + ("" if key == "home" else f'<i>/</i><span aria-current="page">{title}</span>')
     styles = ["app.css"]
-    if key == "account":
-        styles.append("auth.css")
     if key in ("bible", "study"):
         styles.append("bible/bible.css")
     # Signed-out visitors to a members' page see the splash, not the content.
@@ -118,30 +112,27 @@ def page(key):
 
 
 def landing():
+    body = (ROOT / "src/pages/gate.html").read_text()
     return f'''{head("St. Monica LK3C", ["app.css"])}
-<body class="page-landing">
+<body class="page-landing" data-page="gate">
     <script>
         // Addresses from the old one-page site still work.
         (function () {{
             var old = {{ bible: "bible.html", story: "study.html", questions: "study.html#questions", prayers: "prayers.html",
                         "public-chat": "chat.html", membership: "account.html", give: "support.html" }};
-            if (/[?&]testgiving/.test(location.search)) location.replace("support.html?testgiving");
+            if (/[?&]testgiving/.test(location.search) && location.search.indexOf("next=") < 0) location.replace("support.html?testgiving");
             else if (old[location.hash.slice(1)]) location.replace(old[location.hash.slice(1)]);
+            try {{
+                if (localStorage.getItem("stmonica-signed-in")) {{
+                    document.documentElement.classList.add("auth-pending");
+                    setTimeout(function () {{ document.documentElement.classList.remove("auth-pending"); }}, 8000);
+                }}
+            }} catch (e) {{}}
         }})();
     </script>
-    <main class="lp">
-        <canvas class="lp-sky" aria-hidden="true"></canvas>
-        <div class="lp-emblem">
-            <span class="lp-ring lp-ring-1" aria-hidden="true"></span>
-            <span class="lp-ring lp-ring-2" aria-hidden="true"></span>
-            <span class="lp-disc"><img src="assets/emblem.png" alt="St. Monica LK3C emblem" width="150" height="150"></span>
-        </div>
-        <p class="lp-kicker">St. Monica LK3C</p>
-        <h1>Come and grow<br>in the Word.</h1>
-        <p class="lp-verse">“Your word is a lamp to my feet.” <small>Psalm 119:105</small></p>
-        <a class="lp-enter" href="home.html">Enter</a>
-    </main>
-{scripts(["app.js", "landing.js"])}
+    <div class="app-splash" aria-hidden="true"><img src="assets/emblem.png" alt="" width="120" height="120"></div>
+{body}
+{scripts(["script.js", "app.js", "landing.js"])}
 </body>
 </html>
 '''
@@ -154,10 +145,11 @@ def main():
     (ROOT / "version.json").write_text('{\n  "version": "%s"\n}\n' % VERSION)
     sw = (ROOT / "src/sw.js").read_text()
     files = ["./", "index.html", *[v[0] for v in PAGES.values()]]
-    files += [f"{n}?v={VERSION}" for n in ["app.css", "auth.css", "bible/bible.css", "modern.js", "script.js", "app.js",
+    files += [f"{n}?v={VERSION}" for n in ["app.css", "bible/bible.css", "modern.js", "script.js", "app.js",
                                           "landing.js", "bible/bible.js", "prayers.js", "donate.js", "download.js"]]
     files += ["bible/topics.js", "vendor/lucide.min.js", "vendor/jspdf.umd.min.js", "assets/emblem.png",
               "manifest.webmanifest", "icons/icon-192.png"]
+    files += sorted(f"fonts/{p.name}" for p in (ROOT / "fonts").glob("*.woff2"))
     listing = ",\n  ".join(f'"{f}"' for f in files)
     (ROOT / "sw.js").write_text(sw.replace("__VERSION__", VERSION).replace("__FILES__", listing))
     print("built", len(PAGES) + 1, "pages, version", VERSION)

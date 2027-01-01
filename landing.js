@@ -1,7 +1,7 @@
-// Landing page: rising points of light, and an emblem that leans towards the pointer.
-const stage = document.querySelector(".lp");
+// Front page: rising points of light, and a glass card that leans towards the pointer.
+const stage = document.querySelector(".gate");
 const canvas = stage.querySelector(".lp-sky");
-const emblem = stage.querySelector(".lp-emblem");
+const glass = stage.querySelector(".glass");
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ctx = canvas.getContext("2d");
 let dots = [], width = 0, height = 0, frame = 0;
@@ -26,7 +26,7 @@ function draw() {
     d.y -= d.v;
     d.x += d.drift;
     if (d.y < -5) { d.y = height + 5; d.x = Math.random() * width; }
-    ctx.fillStyle = "rgba(255, 232, 180, .8)";
+    ctx.fillStyle = "rgba(160, 240, 255, .8)";
     ctx.beginPath();
     ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
     ctx.fill();
@@ -34,7 +34,7 @@ function draw() {
     for (let j = i + 1; j < dots.length; j++) {
       const gap = Math.hypot(d.x - dots[j].x, d.y - dots[j].y);
       if (gap < 80) {
-        ctx.strokeStyle = `rgba(190, 150, 230, ${(1 - gap / 80) * .25})`;
+        ctx.strokeStyle = `rgba(78, 170, 246, ${(1 - gap / 80) * .25})`;
         ctx.beginPath();
         ctx.moveTo(d.x, d.y);
         ctx.lineTo(dots[j].x, dots[j].y);
@@ -55,9 +55,7 @@ new ResizeObserver(() => {
 
 if (!still) {
   stage.addEventListener("pointermove", e => {
-    emblem.style.setProperty("--ry", `${(e.clientX / innerWidth - .5) * 24}deg`);
-    emblem.style.setProperty("--rx", `${(.5 - e.clientY / innerHeight) * 24}deg`);
+    glass.style.setProperty("--ry", `${(e.clientX / innerWidth - .5) * 7}deg`);
+    glass.style.setProperty("--rx", `${(.5 - e.clientY / innerHeight) * 7}deg`);
   });
-  // once the entrance finishes, let the pointer tilt take over
-  emblem.addEventListener("animationend", e => { if (e.target === emblem) emblem.style.animation = "none"; });
 }

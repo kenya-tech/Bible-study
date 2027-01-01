@@ -83,6 +83,7 @@ const GROUPS = {
 const $ = id => document.getElementById(id);
 
 let currentUser = null;
+let signingOut = false;
 let currentMember = null;
 let unsubscribeChat = null;
 let unsubscribeGroupCounts = null;
@@ -92,7 +93,6 @@ let registrationInProgress = false;
 let profileLoadVersion = 0;
 let chatTouchStartX = null;
 
-const membershipChoice = $("membership-choice");
 const membershipForms = $("membership-forms");
 const membershipForm = $("membership-form");
 const loginForm = $("membership-login-form");
@@ -209,41 +209,40 @@ function isMember() {
 // ======================================================
 
 function showMembershipChoice() {
-  show(membershipChoice);
-  hide(membershipForms);
-  hide(membershipStatus);
-  hide(membershipForm);
-  hide(loginForm);
-  showMessage(membershipMessage, "");
-  showMessage(loginMessage, "");
+  hide($("gate-enter"));
+  showLoginForm();
 }
 
-function showRegistrationForm() {
-  hide(membershipChoice);
+function pickForm(register) {
   show(membershipForms);
-  show(membershipForm);
-  hide(loginForm);
   hide(membershipStatus);
-  showMessage(membershipMessage, "");
+  if (register) { show(membershipForm); hide(loginForm); }
+  else { hide(membershipForm); show(loginForm); }
+  $("switch-to-login-btn")?.setAttribute("aria-selected", String(!register));
+  $("switch-to-register-btn")?.setAttribute("aria-selected", String(register));
+  showMessage(register ? membershipMessage : loginMessage, "");
 }
 
-function showLoginForm() {
-  hide(membershipChoice);
-  show(membershipForms);
-  hide(membershipForm);
-  show(loginForm);
-  hide(membershipStatus);
-  showMessage(loginMessage, "");
-}
+function showRegistrationForm() { pickForm(true); }
+function showLoginForm() { pickForm(false); }
 
-$("show-register-btn")?.addEventListener("click", showRegistrationForm);
-$("show-login-btn")?.addEventListener("click", showLoginForm);
 $("switch-to-login-btn")?.addEventListener("click", showLoginForm);
 $("switch-to-register-btn")?.addEventListener("click", showRegistrationForm);
 
-document.querySelectorAll(".back-to-choice").forEach(button => {
-  button.addEventListener("click", showMembershipChoice);
+// show or hide the password while typing
+document.querySelectorAll("[data-reveal]").forEach(button => {
+  button.addEventListener("click", () => {
+    const field = $(button.dataset.reveal);
+    const showing = field.type === "text";
+    field.type = showing ? "password" : "text";
+    button.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+    button.classList.toggle("on", !showing);
+  });
 });
+
+// someone who has just typed their details goes straight in
+let justSignedIn = false;
+[membershipForm, loginForm].forEach(form => form?.addEventListener("submit", () => { justSignedIn = true; }));
 
 // ======================================================
 // 5. NAVIGATION (one HTML file per section)
@@ -260,7 +259,7 @@ const PROFILE_KEY = "stmonica-member"; // remembered so pages open without waiti
 
 // Where to go after signing in: only our own pages are accepted.
 const wanted = new URLSearchParams(window.location.search).get("next") || "";
-const next = /^(home|bible|study|reflections|prayers|community|chat|support)\.html(\?testgiving)?(#[a-z-]*)?$/.test(wanted) ? wanted : "";
+const next = /^(home|bible|study|reflections|prayers|community|chat|support|account)\.html(\?testgiving)?(#[a-z-]*)?$/.test(wanted) ? wanted : "";
 
 // Remove the loading splash and remember whether a session exists.
 function markAuthReady(signedIn) {
@@ -284,7 +283,7 @@ window.showSection = showSection;
 
 function goToSignIn() {
   const here = window.location.pathname.split("/").pop() + window.location.search + window.location.hash;
-  window.location.replace(`account.html?next=${encodeURIComponent(here)}`);
+  window.location.replace(signingOut ? "index.html" : `index.html?next=${encodeURIComponent(here)}`);
 }
 
 function savedMember() {
@@ -543,8 +542,10 @@ function syncProfileGroupCount(groupId) {
 
 $("member-logout-btn")?.addEventListener("click", async () => {
   try {
+    signingOut = true;
     await signOut(auth);
   } catch (error) {
+    signingOut = false;
     console.error("Sign-out error:", error);
     alert("Unable to sign out. Please try again.");
   }
@@ -559,7 +560,6 @@ async function displayMemberScreen(user, member) {
   renderProfile(member);
   hide(membershipStatus);
 
-  hide(membershipChoice);
   hide(membershipForms);
   hide(membershipForm);
   hide(loginForm);
@@ -588,8 +588,8 @@ async function displayMemberScreen(user, member) {
   } catch {}
   markAuthReady(true);
 
-  if (next && page === "account") {
-    window.location.replace(next);
+  if (page === "gate" && (next || justSignedIn)) {
+    window.location.replace(next || "home.html");
     return;
   }
 
@@ -597,6 +597,7 @@ async function displayMemberScreen(user, member) {
     const first = (member.fullName || "").trim().split(/\s+/)[0];
     el.textContent = first ? `, ${first}` : "";
   });
+  show($("gate-enter"));
   if (page === "chat") prepareChat();
 }
 
@@ -685,7 +686,7 @@ onAuthStateChanged(auth, async user => {
     showMembershipChoice();
 
     showMessage(
-      membershipMessage,
+      loginMessage,
       "We could not verify your membership. Check your connection and try again.",
       "error"
     );

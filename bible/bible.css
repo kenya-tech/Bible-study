@@ -10,17 +10,17 @@
 .bible-chip { padding: 6px 12px; font-size: 13px; font-weight: 500; border-radius: 30px; color: var(--muted); }
 .bible-chip:hover { color: var(--text); border-color: var(--cyan); }
 #bible-text { font-family: var(--serif); }
-#bible-text h3 { font-size: 28px; font-weight: 500; margin: 20px 0 12px; }
-#bible-text p { font-size: 18px; line-height: 1.95; margin: 8px 0; color: #e7e0f2; }
+#bible-text h3 { font-size: 30px; font-weight: 600; margin: 20px 0 12px; }
+#bible-text p { font-size: 21px; line-height: 1.75; margin: 8px 0; color: #dfeaf7; }
 #bible-text sup { color: var(--gold); font-weight: 700; margin-right: 2px; }
-#bible-text .bible-mark { background: rgba(217,189,134,.16); border-radius: 6px; padding: 4px 8px; }
-#bible-text .bible-note { font: 13px/1.7 "DM Sans", sans-serif; color: var(--muted); }
+#bible-text .bible-mark { background: rgba(241,205,140,.16); border-radius: 6px; padding: 4px 8px; }
+#bible-text .bible-note { font: 13px/1.7 "Manrope", sans-serif; color: var(--muted); }
 .bible-pager { display: flex; justify-content: space-between; margin-top: 24px; }
 .bible-verse { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 16px 2px; }
-.bible-verse:hover { background: rgba(139,92,246,.08); }
+.bible-verse:hover { background: rgba(43,127,255,.08); }
 .bible-verse strong { display: block; color: var(--gold); font-size: 13px; margin-bottom: 4px; }
 .bible-verse span { line-height: 1.75; }
-.bible-verse mark { background: rgba(103,216,230,.22); color: inherit; border-radius: 3px; }
+.bible-verse mark { background: rgba(78,230,214,.22); color: inherit; border-radius: 3px; }
 .bible-summary { font-weight: 700; }
 .bible-note { color: var(--muted); font-size: 13px; line-height: 1.7; }
 .bible-help { background: rgba(255,154,169,.1); border: 1px solid rgba(255,154,169,.4); border-radius: 12px; padding: 16px; line-height: 1.7; }

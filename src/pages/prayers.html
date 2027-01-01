@@ -1,16 +1,20 @@
 <section id="prayers" class="page-section active-section">
-            <div class="section-container">
-                <div class="section-heading">
-                    <span class="section-label">PRAY WITH US</span>
-                    <h2>Catholic Prayers</h2>
-                    <p>Traditional prayers to guide our daily walk with God.</p>
-                </div>
-
-                <input id="prayer-search" class="prayer-search" type="search"
-                       placeholder="Search prayers, e.g. rosary, cross, contrition" aria-label="Search prayers">
-                <div class="prayer-grid"></div>
-                <p id="prayer-empty" hidden>No prayer matches that search.</p>
-
-                
-            </div>
-        </section>
+    <div class="section-container">
+        <div class="section-heading">
+            <span class="section-label">Prayer Room</span>
+            <h2>Catholic Prayers</h2>
+        </div>
+        <button type="button" id="prayer-today" class="prayer-today"></button>
+        <label class="prayer-find"><i data-lucide="search"></i><input id="prayer-search" type="search" placeholder="Search prayers" aria-label="Search prayers"></label>
+        <div class="prayer-filters" role="group" aria-label="Kind of prayer">
+            <button type="button" data-cat="all" aria-pressed="true">All</button>
+            <button type="button" data-cat="devotion" aria-pressed="false">Devotions</button>
+            <button type="button" data-cat="daily" aria-pressed="false">Daily</button>
+            <button type="button" data-cat="mary" aria-pressed="false">Mary</button>
+            <button type="button" data-cat="acts" aria-pressed="false">Acts</button>
+            <button type="button" data-cat="help" aria-pressed="false">Help</button>
+        </div>
+        <div class="prayer-grid"></div>
+        <p id="prayer-empty" hidden>No prayer matches that search.</p>
+    </div>
+</section>

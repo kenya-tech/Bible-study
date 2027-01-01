@@ -50,8 +50,7 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   const library = url.pathname.endsWith("/bible/cpdv.json")
-    || url.href.startsWith("https://www.gstatic.com/firebasejs/")
-    || url.hostname.startsWith("fonts.");
+    || url.href.startsWith("https://www.gstatic.com/firebasejs/");
   if (library) event.respondWith(cacheFirst(request));
   else if (url.origin === location.origin && !url.pathname.endsWith("version.json")) event.respondWith(networkFirst(request));
 });

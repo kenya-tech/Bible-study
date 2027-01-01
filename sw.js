@@ -1,6 +1,6 @@
 // Service worker: makes the site installable and keeps it readable offline.
 // Built into /sw.js by tools/build.py.
-const VERSION = "2027.01.02-1";
+const VERSION = "2027.01.02-2";
 const SHELL = `stmonica-${VERSION}`;
 const KEEP = "stmonica-library"; // Bible text, fonts and Firebase code
 const FILES = [
@@ -15,23 +15,31 @@ const FILES = [
   "chat.html",
   "support.html",
   "account.html",
-  "app.css?v=2027.01.02-1",
-  "auth.css?v=2027.01.02-1",
-  "bible/bible.css?v=2027.01.02-1",
-  "modern.js?v=2027.01.02-1",
-  "script.js?v=2027.01.02-1",
-  "app.js?v=2027.01.02-1",
-  "landing.js?v=2027.01.02-1",
-  "bible/bible.js?v=2027.01.02-1",
-  "prayers.js?v=2027.01.02-1",
-  "donate.js?v=2027.01.02-1",
-  "download.js?v=2027.01.02-1",
+  "app.css?v=2027.01.02-2",
+  "bible/bible.css?v=2027.01.02-2",
+  "modern.js?v=2027.01.02-2",
+  "script.js?v=2027.01.02-2",
+  "app.js?v=2027.01.02-2",
+  "landing.js?v=2027.01.02-2",
+  "bible/bible.js?v=2027.01.02-2",
+  "prayers.js?v=2027.01.02-2",
+  "donate.js?v=2027.01.02-2",
+  "download.js?v=2027.01.02-2",
   "bible/topics.js",
   "vendor/lucide.min.js",
   "vendor/jspdf.umd.min.js",
   "assets/emblem.png",
   "manifest.webmanifest",
-  "icons/icon-192.png"
+  "icons/icon-192.png",
+  "fonts/cormorant-garamond-latin-500-italic.woff2",
+  "fonts/cormorant-garamond-latin-500-normal.woff2",
+  "fonts/cormorant-garamond-latin-600-normal.woff2",
+  "fonts/manrope-latin-400-normal.woff2",
+  "fonts/manrope-latin-500-normal.woff2",
+  "fonts/manrope-latin-700-normal.woff2",
+  "fonts/sora-latin-400-normal.woff2",
+  "fonts/sora-latin-600-normal.woff2",
+  "fonts/sora-latin-700-normal.woff2"
 ];
 const FIREBASE = ["app", "auth", "firestore"].map(n => `https://www.gstatic.com/firebasejs/13.0.0/firebase-${n}.js`);
 
@@ -77,8 +85,7 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   const library = url.pathname.endsWith("/bible/cpdv.json")
-    || url.href.startsWith("https://www.gstatic.com/firebasejs/")
-    || url.hostname.startsWith("fonts.");
+    || url.href.startsWith("https://www.gstatic.com/firebasejs/");
   if (library) event.respondWith(cacheFirst(request));
   else if (url.origin === location.origin && !url.pathname.endsWith("version.json")) event.respondWith(networkFirst(request));
 });

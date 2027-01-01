@@ -25,7 +25,7 @@ chat with the community.
   (Catholic Public Domain Version, from scrollmapper/bible_databases).
 - **Weekly story:** a real-life story paired with Scripture for reflection.
 - **Reflection questions:** prompts for group discussion.
-- **Catholic prayers:** Our Father, Hail Mary and Glory Be.
+- **Prayer Room:** Rosary, Way of the Cross and other Catholic prayers, with filters, search and a full-screen reader.
 - **Website support:** an M-Pesa prompt page, switched on once the server in
   [`server/`](server/README.md) is deployed.
 - **Public chat:** a real-time community conversation with replies and reactions.
@@ -40,11 +40,11 @@ chat with the community.
 | Layer | Tools |
 | --- | --- |
 | Frontend | HTML, CSS, vanilla JavaScript (ES modules) |
-| Icons | [Lucide](https://lucide.dev) (loaded from CDN) |
-| Fonts | DM Sans and Playfair Display (Google Fonts) |
+| Icons | [Lucide](https://lucide.dev) (in `vendor/`) |
+| Fonts | Sora, Manrope and Cormorant Garamond (in `fonts/`, SIL Open Font License) |
 | Backend | [Firebase](https://firebase.google.com) Authentication and Cloud Firestore |
 
-No build step and no `npm install`: it's a static site.
+A static site with no `npm install`; one small Python script assembles the pages.
 
 ## Project structure
 
@@ -53,7 +53,7 @@ Bible-study/
 ├── src/pages/          # the content of each page: edit these
 ├── src/sw.js           # service worker template (offline + install)
 ├── tools/build.py      # shared header/navigation; builds the pages below
-├── index.html          # landing page (built)
+├── index.html          # front page with sign-in (built)
 ├── home.html, bible.html, study.html, …  # one page per section (built)
 ├── app.css             # design system
 ├── app.js              # back/forward, menu, install
