@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#251033">
     <!-- Bump this (and version.json + the ?v= on CSS/JS) on every release.
          Open pages compare it with version.json and reload when it changes. -->
-    <meta name="app-version" content="2026.12.31-5">
+    <meta name="app-version" content="2026.12.31-6">
     <meta name="description" content="St. Monica LK3C Bible Study — faith, reflection, conversation and fellowship at Lower Kabete Campus.">
     <title>St. Monica LK3C | Bible Study</title>
     <link rel="icon" type="image/png" href="assets/emblem.png">
@@ -25,8 +25,8 @@
     </script>
     <link rel="apple-touch-icon" href="assets/emblem.png">
 
-    <link rel="stylesheet" href="style.css?v=2026.12.31-5">
-    <link rel="stylesheet" href="modern.css?v=2026.12.31-5">
+    <link rel="stylesheet" href="style.css?v=2026.12.31-6">
+    <link rel="stylesheet" href="modern.css?v=2026.12.31-6">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -961,10 +961,11 @@
     }
 }
     </style>
-    <link rel="stylesheet" href="auth.css?v=2026.12.31-5">
-    <link rel="stylesheet" href="pages.css?v=2026.12.31-5">
-    <link rel="stylesheet" href="bible/bible.css?v=2026.12.31-5">
-    <link rel="stylesheet" href="effects.css?v=2026.12.31-5">
+    <link rel="stylesheet" href="auth.css?v=2026.12.31-6">
+    <link rel="stylesheet" href="pages.css?v=2026.12.31-6">
+    <link rel="stylesheet" href="bible/bible.css?v=2026.12.31-6">
+    <link rel="stylesheet" href="effects.css?v=2026.12.31-6">
+    <link rel="stylesheet" href="landing.css?v=2026.12.31-6">
 </head>
 
 <body class="auth-locked">
@@ -1011,101 +1012,42 @@
 
         <!-- HOME -->
         <section id="home" class="page-section active-section">
-            <div class="home-hero">
-                <div class="signin-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="lp">
+                <canvas class="lp-sky" aria-hidden="true"></canvas>
+                <div class="lp-grid" aria-hidden="true"></div>
 
-                <div class="home-content">
-                    <span class="home-pill">
-                        <img src="assets/emblem.png" alt="" width="28" height="28">
-                        St. Monica LK3C · Bible Study
-                    </span>
-
-                    <h1>Read. Reflect.<br><span class="home-gradient">Grow together.</span></h1>
-
-                    <p class="home-description">
-                        Welcome to our Bible Study space — a place to reflect on
-                        God's Word, discuss real-life experiences and grow together
-                        in faith.
-                    </p>
-
-                    <div class="home-actions">
-                        <button class="primary-button" onclick="showSection('story')">
-                            <i data-lucide="book-open" class="btn-icon"></i> Read This Week's Story
-                        </button>
-                        <button class="secondary-button" onclick="showSection('public-chat')">
-                            <i data-lucide="message-circle" class="btn-icon"></i> Join Public Chat
-                        </button>
-                    </div>
-
-                    <div class="home-social" aria-label="Connect with St. Monica LK3C">
-                        <a class="home-social-link"
-                           href="https://wa.me/254797147255?text=Hello%20St.%20Monica%20LK3C"
-                           target="_blank" rel="noopener noreferrer"
-                           aria-label="Contact St. Monica LK3C on WhatsApp">
-                            <i data-lucide="message-circle"></i> WhatsApp
-                        </a>
-                        <a class="home-social-link"
-                           href="https://youtube.com/@st.monicacatholiccommunity4639?si=_MJRL7lrXqavxk1B"
-                           target="_blank" rel="noopener noreferrer"
-                           aria-label="Visit St. Monica LK3C on YouTube">
-                            <i data-lucide="youtube"></i> YouTube
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- QUICK LINKS -->
-            <div class="home-explore">
-                <div class="home-explore-heading">
-                    <span class="section-label"><i data-lucide="compass"></i> EXPLORE</span>
-                    <h2>Everything for this week</h2>
-                    <p>Read the story, reflect, pray and talk with the community — all in one place.</p>
+                <div class="lp-emblem">
+                    <span class="lp-rays" aria-hidden="true"></span>
+                    <span class="lp-ring lp-ring-1" aria-hidden="true"></span>
+                    <span class="lp-ring lp-ring-2" aria-hidden="true"></span>
+                    <span class="lp-disc"><img src="assets/emblem.png" alt="St. Monica LK3C emblem" width="160" height="160"></span>
                 </div>
 
-                <div class="home-bento">
-                    <button type="button" class="bento-card bento-feature" onclick="showSection('story')">
-                        <span class="bento-icon"><i data-lucide="book-open-text"></i></span>
-                        <span class="bento-kicker">This week</span>
-                        <strong>Bible study story</strong>
-                        <span class="bento-text">A real-life story paired with Scripture to guide our reflection.</span>
-                        <span class="bento-link">Start reading <i data-lucide="arrow-right"></i></span>
-                    </button>
+                <p class="lp-kicker">St. Monica LK3C · Bible Study</p>
+                <h1 class="lp-title"><span>The Word.</span> <span class="lp-shine">Alive.</span></h1>
+                <p class="lp-verse">“Your word is a lamp to my feet.” <small>Psalm 119:105</small></p>
 
-                    <button type="button" class="bento-card" onclick="showSection('bible')">
-                        <span class="bento-icon"><i data-lucide="book"></i></span>
-                        <strong>Holy Bible</strong>
-                        <span class="bento-text">Read, search names and explore topics.</span>
-                        <span class="bento-link">Open <i data-lucide="arrow-right"></i></span>
-                    </button>
+                <button type="button" class="lp-cta" onclick="showSection('bible')">Open the Bible <i data-lucide="arrow-right"></i></button>
 
-                    <button type="button" class="bento-card" onclick="showSection('questions')">
-                        <span class="bento-icon"><i data-lucide="messages-square"></i></span>
-                        <strong>Reflection questions</strong>
-                        <span class="bento-text">Questions to think through and discuss with your group.</span>
-                        <span class="bento-link">Discuss <i data-lucide="arrow-right"></i></span>
+                <div class="lp-tiles">
+                    <button type="button" class="lp-tile" onclick="showSection('story')">
+                        <i data-lucide="book-open"></i><span>This week</span>
                     </button>
-
-                    <button type="button" class="bento-card" onclick="showSection('prayers')">
-                        <span class="bento-icon"><i data-lucide="hand-heart"></i></span>
-                        <strong>Catholic prayers</strong>
-                        <span class="bento-text">Traditional prayers for our daily walk with God.</span>
-                        <span class="bento-link">Pray <i data-lucide="arrow-right"></i></span>
+                    <button type="button" class="lp-tile" onclick="showSection('questions')">
+                        <i data-lucide="messages-square"></i><span>Questions</span>
                     </button>
-
-                    <button type="button" class="bento-card" onclick="showSection('public-chat')">
-                        <span class="bento-icon"><i data-lucide="message-circle"></i></span>
-                        <strong>Public chat</strong>
-                        <span class="bento-text">Share reflections and encourage one another.</span>
-                        <span class="bento-link">Join <i data-lucide="arrow-right"></i></span>
+                    <button type="button" class="lp-tile" onclick="showSection('prayers')">
+                        <i data-lucide="hand-heart"></i><span>Prayers</span>
                     </button>
-
-                    <button type="button" class="bento-card" onclick="showSection('membership')">
-                        <span class="bento-icon"><i data-lucide="users"></i></span>
-                        <strong>Your group</strong>
-                        <span class="bento-text">See your Bible study group and how the community is growing.</span>
-                        <span class="bento-link">Open <i data-lucide="arrow-right"></i></span>
+                    <button type="button" class="lp-tile" onclick="showSection('public-chat')">
+                        <i data-lucide="message-circle"></i><span>Chat</span>
                     </button>
                 </div>
+
+                <p class="lp-links">
+                    <a href="https://wa.me/254797147255?text=Hello%20St.%20Monica%20LK3C" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                    <a href="https://youtube.com/@st.monicacatholiccommunity4639?si=_MJRL7lrXqavxk1B" target="_blank" rel="noopener noreferrer">YouTube</a>
+                </p>
             </div>
         </section>
 
@@ -1977,12 +1919,13 @@
 
     <!-- FIREBASE AND WEBSITE LOGIC -->
     <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-    <script src="modern.js?v=2026.12.31-5" defer></script>
-    <script type="module" src="script.js?v=2026.12.31-5"></script>
-    <script type="module" src="bible/bible.js?v=2026.12.31-5"></script>
-    <script type="module" src="prayers.js?v=2026.12.31-5"></script>
-    <script type="module" src="effects.js?v=2026.12.31-5"></script>
-    <script type="module" src="download.js?v=2026.12.31-5"></script>
+    <script src="modern.js?v=2026.12.31-6" defer></script>
+    <script type="module" src="script.js?v=2026.12.31-6"></script>
+    <script type="module" src="bible/bible.js?v=2026.12.31-6"></script>
+    <script type="module" src="prayers.js?v=2026.12.31-6"></script>
+    <script type="module" src="effects.js?v=2026.12.31-6"></script>
+    <script type="module" src="download.js?v=2026.12.31-6"></script>
+    <script type="module" src="landing.js?v=2026.12.31-6"></script>
 
 </body>
 </html>
