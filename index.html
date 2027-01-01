@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#251033">
     <!-- Bump this (and version.json + the ?v= on CSS/JS) on every release.
          Open pages compare it with version.json and reload when it changes. -->
-    <meta name="app-version" content="2026.12.31-6">
+    <meta name="app-version" content="2027.01.01-1">
     <meta name="description" content="St. Monica LK3C Bible Study — faith, reflection, conversation and fellowship at Lower Kabete Campus.">
     <title>St. Monica LK3C | Bible Study</title>
     <link rel="icon" type="image/png" href="assets/emblem.png">
@@ -25,8 +25,8 @@
     </script>
     <link rel="apple-touch-icon" href="assets/emblem.png">
 
-    <link rel="stylesheet" href="style.css?v=2026.12.31-6">
-    <link rel="stylesheet" href="modern.css?v=2026.12.31-6">
+    <link rel="stylesheet" href="style.css?v=2027.01.01-1">
+    <link rel="stylesheet" href="modern.css?v=2027.01.01-1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -961,11 +961,12 @@
     }
 }
     </style>
-    <link rel="stylesheet" href="auth.css?v=2026.12.31-6">
-    <link rel="stylesheet" href="pages.css?v=2026.12.31-6">
-    <link rel="stylesheet" href="bible/bible.css?v=2026.12.31-6">
-    <link rel="stylesheet" href="effects.css?v=2026.12.31-6">
-    <link rel="stylesheet" href="landing.css?v=2026.12.31-6">
+    <link rel="stylesheet" href="auth.css?v=2027.01.01-1">
+    <link rel="stylesheet" href="pages.css?v=2027.01.01-1">
+    <link rel="stylesheet" href="bible/bible.css?v=2027.01.01-1">
+    <link rel="stylesheet" href="effects.css?v=2027.01.01-1">
+    <link rel="stylesheet" href="landing.css?v=2027.01.01-1">
+    <link rel="stylesheet" href="donate.css?v=2027.01.01-1">
 </head>
 
 <body class="auth-locked">
@@ -993,7 +994,10 @@
                 <a href="#public-chat" data-nav="public-chat" onclick="showSection('public-chat'); return false;"><i data-lucide="message-circle"></i><span>Chat</span></a>
             </nav>
 
-            <a href="#membership" data-nav="membership" class="nav-account" onclick="showSection('membership'); return false;"><i data-lucide="circle-user-round"></i><span>Account</span></a>
+            <div class="nav-right">
+                <a href="#give" data-nav="give" class="nav-give" onclick="showSection('give'); return false;"><i data-lucide="heart"></i><span>Give</span></a>
+                <a href="#membership" data-nav="membership" class="nav-account" onclick="showSection('membership'); return false;"><i data-lucide="circle-user-round"></i><span>Account</span></a>
+            </div>
         </div>
         <div class="read-progress" aria-hidden="true"><span></span></div>
     </header>
@@ -1028,6 +1032,7 @@
                 <p class="lp-verse">“Your word is a lamp to my feet.” <small>Psalm 119:105</small></p>
 
                 <button type="button" class="lp-cta" onclick="showSection('bible')">Open the Bible <i data-lucide="arrow-right"></i></button>
+                <button type="button" class="lp-give" onclick="showSection('give')"><i data-lucide="heart"></i> Give to charity</button>
 
                 <div class="lp-tiles">
                     <button type="button" class="lp-tile" onclick="showSection('story')">
@@ -1721,6 +1726,32 @@
             </div>
         </section>
 
+        <!-- GIVE -->
+        <section id="give" class="page-section">
+            <div class="section-container">
+                <div class="section-heading">
+                    <span class="section-label">CHARITY</span>
+                    <h2>Give with love</h2>
+                    <p>“God loves a cheerful giver.” 2 Corinthians 9:7</p>
+                </div>
+
+                <form id="give-form" class="give-card" novalidate>
+                    <div class="give-chips" aria-label="Quick amounts">
+                        <button type="button" class="give-chip" data-amount="50" aria-pressed="false">50</button>
+                        <button type="button" class="give-chip" data-amount="100" aria-pressed="false">100</button>
+                        <button type="button" class="give-chip" data-amount="200" aria-pressed="false">200</button>
+                        <button type="button" class="give-chip" data-amount="500" aria-pressed="false">500</button>
+                    </div>
+                    <label for="give-amount">Amount (KSh)</label>
+                    <input id="give-amount" type="number" inputmode="numeric" min="1" step="1" placeholder="Any amount">
+                    <label for="give-phone">M-Pesa phone number</label>
+                    <input id="give-phone" type="tel" autocomplete="tel" placeholder="0712 345 678">
+                    <button id="give-submit" type="submit">Send M-Pesa prompt</button>
+                    <p id="give-message" role="status"></p>
+                </form>
+            </div>
+        </section>
+
         <!-- BIBLE -->
         <section id="bible" class="page-section">
             <div class="section-container">
@@ -1919,13 +1950,14 @@
 
     <!-- FIREBASE AND WEBSITE LOGIC -->
     <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-    <script src="modern.js?v=2026.12.31-6" defer></script>
-    <script type="module" src="script.js?v=2026.12.31-6"></script>
-    <script type="module" src="bible/bible.js?v=2026.12.31-6"></script>
-    <script type="module" src="prayers.js?v=2026.12.31-6"></script>
-    <script type="module" src="effects.js?v=2026.12.31-6"></script>
-    <script type="module" src="download.js?v=2026.12.31-6"></script>
-    <script type="module" src="landing.js?v=2026.12.31-6"></script>
+    <script src="modern.js?v=2027.01.01-1" defer></script>
+    <script type="module" src="script.js?v=2027.01.01-1"></script>
+    <script type="module" src="bible/bible.js?v=2027.01.01-1"></script>
+    <script type="module" src="prayers.js?v=2027.01.01-1"></script>
+    <script type="module" src="effects.js?v=2027.01.01-1"></script>
+    <script type="module" src="download.js?v=2027.01.01-1"></script>
+    <script type="module" src="landing.js?v=2027.01.01-1"></script>
+    <script type="module" src="donate.js?v=2027.01.01-1"></script>
 
 </body>
 </html>

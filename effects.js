@@ -1,5 +1,5 @@
 // Page transitions: which way to slide, a sweep bar, and cards that rise on scroll.
-const ORDER = ["home", "bible", "story", "questions", "prayers", "public-chat", "membership"];
+const ORDER = ["home", "bible", "story", "questions", "prayers", "public-chat", "give", "membership"];
 let current = "";
 
 function onPage(id) {

@@ -254,7 +254,8 @@ const PROTECTED_SECTIONS = new Set([
   "story",
   "questions",
   "prayers",
-  "public-chat"
+  "public-chat",
+  "give"
 ]);
 
 // The page the user asked for (e.g. after a refresh on #story).

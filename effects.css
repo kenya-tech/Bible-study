@@ -29,7 +29,7 @@
 .pdf-fab { position: fixed; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 999; border: 0; border-radius: 40px;
   padding: 13px 18px; font: inherit; font-weight: 700; color: #fff; background: linear-gradient(130deg, #49205f, #70458a);
   box-shadow: 0 12px 28px rgba(39,19,51,.35); cursor: pointer; }
-body.auth-locked .pdf-fab, body[data-section="public-chat"] .pdf-fab, body[data-section="membership"] .pdf-fab { display: none; }
+body.auth-locked .pdf-fab, body[data-section="public-chat"] .pdf-fab, body[data-section="membership"] .pdf-fab, body[data-section="give"] .pdf-fab { display: none; }
 .pdf-dialog { position: fixed; inset: 0; margin: auto; height: fit-content; max-height: calc(100% - 32px); width: min(420px, calc(100% - 32px)); box-sizing: border-box; border: 0; border-radius: 20px; padding: 22px; color: #271333; }
 .pdf-dialog::backdrop { background: rgba(20,10,29,.6); }
 .pdf-dialog h3 { margin: 0 0 6px; }

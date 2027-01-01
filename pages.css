@@ -609,6 +609,7 @@ body:not(.auth-locked) .site-header.is-scrolled {
 #questions,
 #prayers,
 #bible,
+#give,
 #public-chat,
 body:not(.auth-locked) #membership {
     position: relative;
@@ -628,6 +629,7 @@ body:not(.auth-locked) #membership::after {
 #questions > .section-container,
 #prayers > .section-container,
 #bible > .section-container,
+#give > .section-container,
 #public-chat > .section-container,
 body:not(.auth-locked) #membership > .section-container {
     width: min(1080px, calc(100% - 40px));
@@ -639,6 +641,7 @@ body:not(.auth-locked) #membership > .section-container {
 #questions .section-container > .section-heading:first-child,
 #prayers .section-container > .section-heading:first-child,
 #bible .section-container > .section-heading:first-child,
+#give .section-container > .section-heading:first-child,
 #public-chat .section-container > .section-heading:first-child,
 #membership .dashboard-header {
     position: relative;
@@ -653,6 +656,7 @@ body:not(.auth-locked) #membership > .section-container {
 #questions .section-container > .section-heading:first-child::before,
 #prayers .section-container > .section-heading:first-child::before,
 #bible .section-container > .section-heading:first-child::before,
+#give .section-container > .section-heading:first-child::before,
 #public-chat .section-container > .section-heading:first-child::before,
 #membership .dashboard-header::before {
     content: "";
@@ -680,6 +684,7 @@ body:not(.auth-locked) #membership > .section-container {
 #questions .section-container > .section-heading:first-child .section-label,
 #prayers .section-container > .section-heading:first-child .section-label,
 #bible .section-container > .section-heading:first-child .section-label,
+#give .section-container > .section-heading:first-child .section-label,
 #public-chat .section-container > .section-heading:first-child .section-label,
 #membership .dashboard-header .section-label {
     padding: 7px 14px;
@@ -695,6 +700,7 @@ body:not(.auth-locked) #membership > .section-container {
 #questions .section-container > .section-heading:first-child h2,
 #prayers .section-container > .section-heading:first-child h2,
 #bible .section-container > .section-heading:first-child h2,
+#give .section-container > .section-heading:first-child h2,
 #public-chat .section-container > .section-heading:first-child h2,
 #membership .dashboard-header h2 {
     max-width: 18ch;
@@ -712,6 +718,7 @@ body:not(.auth-locked) #membership > .section-container {
 #questions .section-container > .section-heading:first-child p,
 #prayers .section-container > .section-heading:first-child p,
 #bible .section-container > .section-heading:first-child p,
+#give .section-container > .section-heading:first-child p,
 #public-chat .section-container > .section-heading:first-child p,
 #membership .dashboard-header p {
     max-width: 56ch;
@@ -1465,6 +1472,7 @@ body:not(.auth-locked) #membership > .section-container {
     #questions > .section-container,
     #prayers > .section-container,
     #bible > .section-container,
+    #give > .section-container,
     #public-chat > .section-container,
     body:not(.auth-locked) #membership > .section-container {
         width: calc(100% - 28px);
@@ -1474,6 +1482,7 @@ body:not(.auth-locked) #membership > .section-container {
     #questions .section-container > .section-heading:first-child,
     #prayers .section-container > .section-heading:first-child,
     #bible .section-container > .section-heading:first-child,
+    #give .section-container > .section-heading:first-child,
     #public-chat .section-container > .section-heading:first-child,
     #membership .dashboard-header {
         padding: calc(var(--header-h) + 36px) 6px 80px;
