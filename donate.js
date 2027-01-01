@@ -2,8 +2,11 @@
 // number; the Safaricom keys stay in the server (see server/README.md).
 import { getAuth } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
 
-// Paste the address of your deployed server here to switch giving on.
-const DONATE_API = "";
+const DONATE_API = "https://stmonica-giving.lovermax876.workers.dev";
+// Keep false while the server uses Safaricom's test (sandbox) keys. Until then the
+// button only works when the address has ?testgiving, e.g. /Bible-study/?testgiving
+const LIVE = false;
+const enabled = LIVE || new URLSearchParams(location.search).has("testgiving");
 
 const form = document.getElementById("give-form");
 const amount = document.getElementById("give-amount");
@@ -33,9 +36,11 @@ function mark() {
 }
 amount.addEventListener("input", mark);
 
-if (!DONATE_API) {
+if (!enabled) {
   button.disabled = true;
   say("M-Pesa giving is not switched on yet. Please check back soon.");
+} else if (!LIVE) {
+  say("Test mode: this is not a real gift.");
 }
 
 async function call(path, body) {
@@ -62,7 +67,7 @@ async function waitForResult(id) {
 
 form.addEventListener("submit", async event => {
   event.preventDefault();
-  if (!DONATE_API) return;
+  if (!enabled) return;
   const value = Number(amount.value);
   const number = toKenyan(phone.value);
   if (!Number.isInteger(value) || value < 1) return say("Enter a whole amount in shillings.", "error");
