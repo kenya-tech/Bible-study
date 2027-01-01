@@ -1,0 +1,24 @@
+<section id="give" class="page-section active-section">
+            <div class="section-container">
+                <div class="section-heading">
+                    <span class="section-label">SUPPORT</span>
+                    <h2>Support this website</h2>
+                    <p>Helps the developer build and run this site. Not a church or charity collection.</p>
+                </div>
+
+                <form id="give-form" class="give-card" novalidate>
+                    <div class="give-chips" aria-label="Quick amounts">
+                        <button type="button" class="give-chip" data-amount="50" aria-pressed="false">50</button>
+                        <button type="button" class="give-chip" data-amount="100" aria-pressed="false">100</button>
+                        <button type="button" class="give-chip" data-amount="200" aria-pressed="false">200</button>
+                        <button type="button" class="give-chip" data-amount="500" aria-pressed="false">500</button>
+                    </div>
+                    <label for="give-amount">Amount (KSh)</label>
+                    <input id="give-amount" type="number" inputmode="numeric" min="1" step="1" placeholder="Any amount">
+                    <label for="give-phone">M-Pesa phone number</label>
+                    <input id="give-phone" type="tel" autocomplete="tel" placeholder="0712 345 678">
+                    <button id="give-submit" type="submit">Send M-Pesa prompt</button>
+                    <p id="give-message" role="status"></p>
+                </form>
+            </div>
+        </section>

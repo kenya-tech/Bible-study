@@ -4,7 +4,7 @@ import { getAuth } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth
 
 const DONATE_API = "https://stmonica-giving.lovermax876.workers.dev";
 // Keep false while the server uses Safaricom's test (sandbox) keys. Until then the
-// button only works when the address has ?testgiving, e.g. /Bible-study/?testgiving
+// button only works when the address has ?testgiving, e.g. /Bible-study/support.html?testgiving
 const LIVE = false;
 const enabled = LIVE || new URLSearchParams(location.search).has("testgiving");
 

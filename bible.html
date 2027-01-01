@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!-- Built by tools/build.py from src/pages. Do not edit by hand. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0c0716">
+    <meta name="app-version" content="2027.01.02-1">
+    <meta name="description" content="St. Monica LK3C: Scripture, study, prayer and community at Lower Kabete Campus.">
+    <title>Bible Library | St. Monica LK3C</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-180.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+    <link rel="stylesheet" href="app.css?v=2027.01.02-1">
+    <link rel="stylesheet" href="bible/bible.css?v=2027.01.02-1">
+</head>
+<body class="page-bible" data-page="bible" data-section="bible" data-protected>
+    <script>
+        try {
+            if (true ? !localStorage.getItem("stmonica-signed-in") : localStorage.getItem("stmonica-signed-in")) {
+                document.documentElement.classList.add("auth-pending");
+                setTimeout(function () { document.documentElement.classList.remove("auth-pending"); }, 8000);
+            }
+        } catch (e) {}
+    </script>
+    <div class="app-splash" aria-hidden="true"><img src="assets/emblem.png" alt="" width="120" height="120"></div>
+
+    <header class="top">
+        <a class="brand" href="home.html"><img src="assets/emblem.png" alt="" width="38" height="38"><span>St. Monica LK3C</span></a>
+        <nav class="top-nav" aria-label="Sections"><a href="bible.html" data-nav="bible" aria-current="page"><span>Bible</span></a><a href="study.html" data-nav="study"><span>Study</span></a><a href="reflections.html" data-nav="reflections"><span>Reflections</span></a><a href="prayers.html" data-nav="prayers"><span>Prayer</span></a><a href="community.html" data-nav="community"><span>Community</span></a><a href="chat.html" data-nav="chat"><span>Chat</span></a></nav>
+        <a class="account-link" href="account.html" aria-label="Account"><i data-lucide="circle-user-round"></i></a>
+    </header>
+
+    <div class="trail">
+        <button type="button" data-go="back" aria-label="Back"><i data-lucide="arrow-left"></i></button>
+        <button type="button" data-go="forward" aria-label="Forward"><i data-lucide="arrow-right"></i></button>
+        <a href="home.html" aria-label="Home"><i data-lucide="house"></i></a>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="home.html">Home</a><i>/</i><span aria-current="page">Bible Library</span></nav>
+    </div>
+    <div class="read-progress" aria-hidden="true"><span></span></div>
+
+    <main>
+        <h1 class="visually-hidden">Bible Library</h1>
+<section id="bible" class="page-section active-section">
+            <div class="section-container">
+                <div class="section-heading">
+                    <span class="section-label">THE WORD</span>
+                    <h2>Holy Bible</h2>
+                    <p>Read all 73 books, search names and words, or explore what Scripture says about what you are facing.</p>
+                </div>
+                <div class="bible-wrap">
+
+                <div class="bible-tabs" role="tablist">
+                    <button type="button" role="tab" data-bible-tab="read" aria-selected="true">Read</button>
+                    <button type="button" role="tab" data-bible-tab="search" aria-selected="false">Search</button>
+                </div>
+                <p id="bible-status" class="bible-note" role="status"></p>
+
+                <div class="bible-box" data-bible-panel="read">
+                    <div class="bible-row">
+                        <select id="bible-book" aria-label="Book"></select>
+                        <select id="bible-chapter" aria-label="Chapter"></select>
+                    </div>
+                    <div id="bible-text"></div>
+                    <div class="bible-pager">
+                        <button type="button" class="bible-button" id="bible-prev">&lsaquo; Previous</button>
+                        <button type="button" class="bible-button" id="bible-next">Next &rsaquo;</button>
+                    </div>
+                </div>
+
+                <div class="bible-box" data-bible-panel="search" hidden>
+                    <form id="bible-search-form" class="bible-row">
+                        <input id="bible-query" type="search" placeholder="Proverbs 27, John 3:16 or Ruth" aria-label="Reference, name or word">
+                        <select id="bible-filter" aria-label="Where to search">
+                            <option value="all">Whole Bible</option>
+                            <option value="ot">Old Testament</option>
+                            <option value="nt">New Testament</option>
+                        </select>
+                        <button type="submit" class="bible-button primary">Search</button>
+                    </form>
+                    <div class="bible-chips">
+                        <button type="button" class="bible-chip" data-name="Mary">Mary</button>
+                        <button type="button" class="bible-chip" data-name="Joseph">Joseph</button>
+                        <button type="button" class="bible-chip" data-name="Peter">Peter</button>
+                        <button type="button" class="bible-chip" data-name="Ruth">Ruth</button>
+                        <button type="button" class="bible-chip" data-name="David, Jonathan">David, Jonathan</button>
+                    </div>
+                    <p class="bible-note">Type a chapter or verse to open it, such as Proverbs 27. Separate names with a comma to find verses that mention all of them. Tap a verse to read its chapter.</p>
+                    <div id="bible-results" aria-live="polite"></div>
+                </div>
+
+                <p class="bible-note">Text: Catholic Public Domain Version. Psalm numbers may be one lower than in other Bibles.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="more-sheet" id="more-sheet" hidden><a href="reflections.html" data-nav="reflections"><i data-lucide="sparkles"></i><span>Reflections</span></a><a href="community.html" data-nav="community"><i data-lucide="users"></i><span>Community</span></a><a href="chat.html" data-nav="chat"><i data-lucide="messages-square"></i><span>Chat</span></a><a href="support.html" data-nav="support"><i data-lucide="heart"></i><span>Support</span></a><a href="account.html" data-nav="account"><i data-lucide="circle-user-round"></i><span>Account</span></a></div>
+    <nav class="tabs" aria-label="Main"><a href="home.html" data-nav="home"><i data-lucide="house"></i><span>Home</span></a><a href="bible.html" data-nav="bible" aria-current="page"><i data-lucide="book"></i><span>Bible</span></a><a href="study.html" data-nav="study"><i data-lucide="book-open"></i><span>Study</span></a><a href="prayers.html" data-nav="prayers"><i data-lucide="hand-heart"></i><span>Prayer</span></a><button type="button" id="more-button" aria-expanded="false" aria-controls="more-sheet"><i data-lucide="menu"></i><span>More</span></button></nav>
+
+    <script src="vendor/lucide.min.js"></script>
+    <script src="modern.js?v=2027.01.02-1" defer></script>
+    <script type="module" src="script.js?v=2027.01.02-1"></script>
+    <script type="module" src="app.js?v=2027.01.02-1"></script>
+    <script type="module" src="bible/bible.js?v=2027.01.02-1"></script>
+    <script type="module" src="download.js?v=2027.01.02-1"></script>
+</body>
+</html>

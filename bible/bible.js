@@ -4,6 +4,8 @@ import { TOPICS } from "./topics.js";
 
 const $ = id => document.getElementById(id);
 const section = $("bible");
+const reader = $("bible-text"); // absent on the Bible Study page, which only has topics
+const PLACE = "stmonica-reading-place";
 const PAGE = 30;
 const NT_START = 46; // index of Matthew
 let books = null;
@@ -35,12 +37,20 @@ function load() {
 }
 
 function setup() {
+  if (!reader) return;
   books.forEach(([name], i) => {
     $("bible-book").add(new Option(name, i));
     $("bible-filter").add(new Option(name, i));
   });
+  // open at the verse asked for, or where the reader left off
+  const ref = new URLSearchParams(location.search).get("ref") || "";
+  let place = [0, 0];
+  try { place = JSON.parse(localStorage.getItem(PLACE)) || place; } catch {}
+  $("bible-book").value = place[0];
   fillChapters();
+  $("bible-chapter").value = place[1];
   showChapter();
+  if (/^\d+\.\d+\.\d+$/.test(ref)) goTo(...ref.split(".").map(Number));
 }
 
 /* ---------- tabs ---------- */
@@ -60,6 +70,7 @@ function fillChapters() {
 function showChapter(highlight = 0) {
   const b = +$("bible-book").value, c = +$("bible-chapter").value;
   const [name, chapters] = books[b];
+  try { localStorage.setItem(PLACE, JSON.stringify([b, c])); } catch {}
   const out = $("bible-text");
   out.replaceChildren(el("h3", `${name} ${c + 1}`));
   chapters[c].forEach((text, i) => {
@@ -74,6 +85,7 @@ function showChapter(highlight = 0) {
 }
 
 function goTo(b, c, verse = 0) {
+  if (!reader) { location.href = `bible.html?ref=${b}.${c}.${verse}`; return; }
   openTab("read");
   $("bible-book").value = b;
   fillChapters();
@@ -88,10 +100,12 @@ function step(direction) {
   goTo(b, c);
   $("bible-text").scrollIntoView();
 }
+if (reader) {
 $("bible-book").onchange = () => { fillChapters(); showChapter(); };
 $("bible-chapter").onchange = () => showChapter();
 $("bible-prev").onclick = () => step(-1);
 $("bible-next").onclick = () => step(1);
+}
 
 /* ---------- shared verse list ---------- */
 function* verses(scope = "all") {
@@ -209,7 +223,7 @@ function search(input) {
   out.append(el("p", `Most in: ${topBooks(hits)}`, "bible-note"));
   paged(out, hits, marker);
 }
-$("bible-search-form").onsubmit = async e => {
+if (reader) $("bible-search-form").onsubmit = async e => {
   e.preventDefault();
   await load();
   const input = $("bible-query").value;
@@ -291,12 +305,13 @@ function explore(input) {
     el("p", `Most in: ${topBooks(hits)}`, "bible-note"));
   paged(out, hits, new RegExp(`(?<![\\p{L}])((?:${words.join("|")})\\p{L}*)`, "iu"));
 }
-$("topic-form").onsubmit = async e => {
+if ($("topic-form")) $("topic-form").onsubmit = async e => {
   e.preventDefault();
   await load();
   if (books) explore($("topic-query").value);
 };
 TOPICS.forEach(t => {
+  if (!$("topic-chips")) return;
   const chip = el("button", t.name, "bible-chip");
   chip.type = "button";
   chip.onclick = () => { $("topic-query").value = t.words.split(" ")[0]; $("topic-form").requestSubmit(); };

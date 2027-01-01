@@ -32,8 +32,8 @@ chat with the community.
 - **Bible study groups:** live member counts for each group.
 - **Admin editor:** admins can update the weekly story, verses and questions.
 - **Guided weekly flow:** Read → Reflect → Discuss, with a reading-progress bar.
-- **Responsive design:** transparent header on desktop and an app-style tab bar on phones.
-- **Stays on your page after refresh:** a short splash shows while your session loads.
+- **Installable:** add it to a phone or computer; Bible and prayers work offline once saved.
+- **Separate pages:** back, forward, home and breadcrumbs; a tab bar on phones.
 
 ## Tech stack
 
@@ -50,17 +50,20 @@ No build step and no `npm install`: it's a static site.
 
 ```
 Bible-study/
-├── index.html     # Page markup (all sections)
-├── style.css      # Base styles
-├── modern.css     # Modern UI layer: header, nav, cards, buttons
-├── auth.css       # Sign-in / registration screens
-├── pages.css      # Page redesign: header, home, story, chat, footer
-├── modern.js      # Icons, sign-in helpers, reading progress
-├── script.js      # Firebase, auth, navigation, chat, admin logic
-├── version.json   # Current release version (see "Releasing an update")
-└── assets/
-    └── emblem.png # "Arise and Evangelize" emblem, transparent (logo + favicon)
+├── src/pages/          # the content of each page: edit these
+├── src/sw.js           # service worker template (offline + install)
+├── tools/build.py      # shared header/navigation; builds the pages below
+├── index.html          # landing page (built)
+├── home.html, bible.html, study.html, …  # one page per section (built)
+├── app.css             # design system
+├── app.js              # back/forward, menu, install
+├── script.js           # Firebase, sign-in, chat, admin
+├── bible/              # Bible reader, search, topics and text
+└── manifest.webmanifest, icons/, sw.js
 ```
+
+After editing anything in `src/` or `tools/build.py`, run `python3 tools/build.py`
+and commit the built files too.
 
 ## Running locally
 
@@ -83,16 +86,8 @@ Then open <http://localhost:8080>.
 
 ## Releasing an update
 
-GitHub Pages lets browsers cache files for about 10 minutes. So that people
-see a new release straight away, bump the version in **three places** in the
-same commit:
-
-1. `<meta name="app-version" content="…">` in `index.html`
-2. the `?v=…` on the CSS and JS links in `index.html`
-3. `version.json`
-
-Open pages check `version.json` when they load and whenever the tab becomes
-visible, and reload themselves when the version has changed.
+Change `VERSION` in `tools/build.py`, run `python3 tools/build.py`, and commit.
+Open pages check `version.json` and reload themselves when the version changes.
 
 ## Contributing
 

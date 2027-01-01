@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Built by tools/build.py from src/pages. Do not edit by hand. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0c0716">
+    <meta name="app-version" content="2027.01.02-1">
+    <meta name="description" content="St. Monica LK3C: Scripture, study, prayer and community at Lower Kabete Campus.">
+    <title>Live Chat | St. Monica LK3C</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-180.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+    <link rel="stylesheet" href="app.css?v=2027.01.02-1">
+</head>
+<body class="page-chat" data-page="chat" data-section="chat" data-protected>
+    <script>
+        try {
+            if (true ? !localStorage.getItem("stmonica-signed-in") : localStorage.getItem("stmonica-signed-in")) {
+                document.documentElement.classList.add("auth-pending");
+                setTimeout(function () { document.documentElement.classList.remove("auth-pending"); }, 8000);
+            }
+        } catch (e) {}
+    </script>
+    <div class="app-splash" aria-hidden="true"><img src="assets/emblem.png" alt="" width="120" height="120"></div>
+
+    <header class="top">
+        <a class="brand" href="home.html"><img src="assets/emblem.png" alt="" width="38" height="38"><span>St. Monica LK3C</span></a>
+        <nav class="top-nav" aria-label="Sections"><a href="bible.html" data-nav="bible"><span>Bible</span></a><a href="study.html" data-nav="study"><span>Study</span></a><a href="reflections.html" data-nav="reflections"><span>Reflections</span></a><a href="prayers.html" data-nav="prayers"><span>Prayer</span></a><a href="community.html" data-nav="community"><span>Community</span></a><a href="chat.html" data-nav="chat" aria-current="page"><span>Chat</span></a></nav>
+        <a class="account-link" href="account.html" aria-label="Account"><i data-lucide="circle-user-round"></i></a>
+    </header>
+
+    <div class="trail">
+        <button type="button" data-go="back" aria-label="Back"><i data-lucide="arrow-left"></i></button>
+        <button type="button" data-go="forward" aria-label="Forward"><i data-lucide="arrow-right"></i></button>
+        <a href="home.html" aria-label="Home"><i data-lucide="house"></i></a>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="home.html">Home</a><i>/</i><span aria-current="page">Live Chat</span></nav>
+    </div>
+    <div class="read-progress" aria-hidden="true"><span></span></div>
+
+    <main>
+        <h1 class="visually-hidden">Live Chat</h1>
+<section id="public-chat" class="page-section active-section">
+            <div class="section-container">
+                <div class="section-heading">
+                    <span class="section-label">COMMUNITY CONVERSATION</span>
+                    <h2>Public Chat</h2>
+                    <p>Share reflections, ask questions and encourage one another in faith.</p>
+                    </div>
+
+                <div class="chat-card">
+                    <div class="chat-header">
+                        <div>
+                            <h3>St. Monica LK3C Community</h3>
+                            <p>Be respectful, kind and considerate to everyone.</p>
+                        </div>
+                        <span class="chat-live-indicator"><span class="chat-live-dot"></span> Community</span>
+                    </div>
+
+                    <!-- CHAT JOIN / USER NAME -->
+                    <div id="chat-join-panel" class="chat-join-panel">
+                        <span class="chat-join-icon"><i data-lucide="messages-square"></i></span>
+                        <h3>Join the conversation</h3>
+                        <p>Choose the name you want other members to see.</p>
+
+                        <form id="chat-join-form">
+                            <label for="chat-display-name">Your chat name</label>
+                            <input
+                                type="text"
+                                id="chat-display-name"
+                                maxlength="40"
+                                placeholder="Enter your name"
+                                autocomplete="nickname"
+                                required>
+
+                            <button type="submit" id="chat-join-btn" class="primary-button">
+                                Join Chat
+                            </button>
+                        </form>
+
+                        <p id="chat-join-message" role="status" aria-live="polite"></p>
+                    </div>
+
+                    <!-- CHAT MESSAGES -->
+                    <div id="chat-room" class="chat-room" hidden>
+                        <div class="chat-room-top">
+                            <span id="chat-current-user">Chat participant</span>
+                            <button type="button" id="chat-change-name-btn" class="text-button">
+                                Change name
+                            </button>
+                        </div>
+
+                        <div
+                            id="chat-messages"
+                            class="chat-messages"
+                            role="log"
+                            aria-live="polite"
+                            aria-relevant="additions text">
+                            <p class="chat-empty-state">
+                                Your community conversation will appear here.
+                            </p>
+                        </div>
+
+                        <!-- REPLY PREVIEW -->
+                        <div id="chat-reply-preview" class="chat-reply-preview" hidden>
+                            <div>
+                                <span>Replying to <strong id="chat-reply-name"></strong></span>
+                                <p id="chat-reply-text"></p>
+                            </div>
+                            <button
+                                type="button"
+                                id="chat-cancel-reply-btn"
+                                aria-label="Cancel reply">
+                                <i data-lucide="x"></i>
+                            </button>
+                        </div>
+
+                        <!-- SEND MESSAGE -->
+                        <form id="chat-message-form" class="chat-message-form">
+                            <label for="chat-message-input" class="visually-hidden">
+                                Write a message
+                            </label>
+                            <textarea
+                                id="chat-message-input"
+                                rows="2"
+                                maxlength="1500"
+                                placeholder="Write a message..."
+                                required></textarea>
+
+                            <button
+                                type="submit"
+                                id="chat-send-btn"
+                                class="primary-button">
+                                <i data-lucide="send-horizontal" class="btn-icon"></i> Send
+                            </button>
+                        </form>
+
+                        <p id="chat-message-status" role="status" aria-live="polite"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="more-sheet" id="more-sheet" hidden><a href="reflections.html" data-nav="reflections"><i data-lucide="sparkles"></i><span>Reflections</span></a><a href="community.html" data-nav="community"><i data-lucide="users"></i><span>Community</span></a><a href="chat.html" data-nav="chat" aria-current="page"><i data-lucide="messages-square"></i><span>Chat</span></a><a href="support.html" data-nav="support"><i data-lucide="heart"></i><span>Support</span></a><a href="account.html" data-nav="account"><i data-lucide="circle-user-round"></i><span>Account</span></a></div>
+    <nav class="tabs" aria-label="Main"><a href="home.html" data-nav="home"><i data-lucide="house"></i><span>Home</span></a><a href="bible.html" data-nav="bible"><i data-lucide="book"></i><span>Bible</span></a><a href="study.html" data-nav="study"><i data-lucide="book-open"></i><span>Study</span></a><a href="prayers.html" data-nav="prayers"><i data-lucide="hand-heart"></i><span>Prayer</span></a><button type="button" id="more-button" aria-expanded="false" aria-controls="more-sheet"><i data-lucide="menu"></i><span>More</span></button></nav>
+
+    <script src="vendor/lucide.min.js"></script>
+    <script src="modern.js?v=2027.01.02-1" defer></script>
+    <script type="module" src="script.js?v=2027.01.02-1"></script>
+    <script type="module" src="app.js?v=2027.01.02-1"></script>
+</body>
+</html>

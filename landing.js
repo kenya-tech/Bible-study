@@ -1,8 +1,7 @@
 // Landing page: rising points of light, and an emblem that leans towards the pointer.
-const home = document.getElementById("home");
-const stage = home.querySelector(".lp");
-const canvas = home.querySelector(".lp-sky");
-const emblem = home.querySelector(".lp-emblem");
+const stage = document.querySelector(".lp");
+const canvas = stage.querySelector(".lp-sky");
+const emblem = stage.querySelector(".lp-emblem");
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ctx = canvas.getContext("2d");
 let dots = [], width = 0, height = 0, frame = 0;

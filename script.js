@@ -246,41 +246,30 @@ document.querySelectorAll(".back-to-choice").forEach(button => {
 });
 
 // ======================================================
-// 5. NAVIGATION
+// 5. NAVIGATION (one HTML file per section)
 // ======================================================
 
-const PROTECTED_SECTIONS = new Set([
-  "bible",
-  "story",
-  "questions",
-  "prayers",
-  "public-chat",
-  "give"
-]);
-
-// The page the user asked for (e.g. after a refresh on #story).
-// Routing waits for Firebase to restore the session, then goes here.
+const ROUTES = {
+  home: "home.html", bible: "bible.html", story: "study.html", questions: "study.html#questions",
+  prayers: "prayers.html", "public-chat": "chat.html", membership: "account.html", give: "support.html"
+};
+const page = document.body.dataset.page;
+const isProtected = document.body.hasAttribute("data-protected");
 const AUTH_HINT_KEY = "stmonica-signed-in";
-let pendingSection = window.location.hash.slice(1);
+const PROFILE_KEY = "stmonica-member"; // remembered so pages open without waiting (and offline)
 
-function isRoutableSection(sectionId) {
-  return Boolean(sectionId) && sectionId !== "admin" && Boolean($(sectionId));
-}
+// Where to go after signing in: only our own pages are accepted.
+const wanted = new URLSearchParams(window.location.search).get("next") || "";
+const next = /^(home|bible|study|reflections|prayers|community|chat|support)\.html(\?testgiving)?(#[a-z-]*)?$/.test(wanted) ? wanted : "";
 
-function takePendingSection() {
-  const sectionId = pendingSection;
-  pendingSection = "";
-  return isRoutableSection(sectionId) ? sectionId : "home";
-}
-
-// Remove the loading splash and remember whether a session exists,
-// so the next refresh shows the splash instead of the login screen.
+// Remove the loading splash and remember whether a session exists.
 function markAuthReady(signedIn) {
   try {
     if (signedIn) {
       localStorage.setItem(AUTH_HINT_KEY, "1");
     } else {
       localStorage.removeItem(AUTH_HINT_KEY);
+      localStorage.removeItem(PROFILE_KEY);
     }
   } catch {
     // Storage can be unavailable (private mode); the splash is optional.
@@ -288,88 +277,19 @@ function markAuthReady(signedIn) {
   document.documentElement.classList.remove("auth-pending");
 }
 
-// Each page gets its own history entry (#home, #story, …) so the browser
-// Back/Forward buttons move between pages instead of leaving the site.
-// Pass { replace: true } for redirects and automatic routing.
-function showSection(sectionId, { replace = false } = {}) {
-  const requestedSection = sectionId;
-  if (!$(sectionId)) sectionId = "home";
-
-  if (!currentUser && PROTECTED_SECTIONS.has(sectionId)) {
-    sectionId = "membership";
-  }
-
-  // The admin editor is inside Membership, not a separate section.
-  if (sectionId === "admin") {
-    sectionId = isAdmin() ? "membership" : "home";
-  }
-
-  document.querySelectorAll(".page-section").forEach(section => {
-    section.classList.remove("active-section");
-    section.hidden = true;
-  });
-
-  const selectedSection = $(sectionId);
-
-  if (selectedSection) {
-    selectedSection.hidden = false;
-    selectedSection.classList.add("active-section");
-  }
-
-  // Start each page at the top.
-  window.scrollTo(0, 0);
-
-  document.querySelectorAll("[data-nav]").forEach(link => {
-    if (link.dataset.nav === sectionId) {
-      link.setAttribute("aria-current", "page");
-    } else {
-      link.removeAttribute("aria-current");
-    }
-  });
-
-  document.body.classList.toggle("auth-locked", !currentUser);
-
-  if (memberGroupsContent) {
-    memberGroupsContent.hidden = !isMember();
-  }
-
-  if (window.location.hash !== `#${sectionId}`) {
-    // A redirect (e.g. to sign-in) replaces the entry instead of adding one.
-    if (replace || sectionId !== requestedSection) {
-      history.replaceState(null, "", `#${sectionId}`);
-    } else {
-      history.pushState(null, "", `#${sectionId}`);
-    }
-  }
-
-  if (sectionId === "public-chat") {
-    prepareChat();
-  }
+function showSection(sectionId) {
+  window.location.href = ROUTES[sectionId] || "home.html";
 }
-
 window.showSection = showSection;
 
-window.addEventListener("popstate", () => {
-  showSection(window.location.hash.slice(1) || "home", { replace: true });
-});
+function goToSignIn() {
+  const here = window.location.pathname.split("/").pop() + window.location.search + window.location.hash;
+  window.location.replace(`account.html?next=${encodeURIComponent(here)}`);
+}
 
-document.querySelectorAll("[data-section]").forEach(element => {
-  element.addEventListener("click", event => {
-    event.preventDefault();
-    showSection(element.dataset.section);
-  });
-});
-
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener("click", event => {
-    const sectionId = link.getAttribute("href")?.slice(1);
-
-    if ($(sectionId)?.classList.contains("page-section")) {
-      event.preventDefault();
-      showSection(sectionId);
-    }
-  });
-});
+function savedMember() {
+  try { return JSON.parse(localStorage.getItem(PROFILE_KEY)); } catch { return null; }
+}
 
 // ======================================================
 // 6. REGISTER A MEMBER
@@ -647,6 +567,7 @@ async function displayMemberScreen(user, member) {
   if (memberGroupsContent) show(memberGroupsContent);
 
   document.body.classList.remove("auth-locked");
+  if (page === "account") show($("member-groups-content"));
 
   // IMPORTANT: the editor's actual ID in index.html is admin-editor.
   const adminEditor = $("admin-editor");
@@ -661,8 +582,22 @@ async function displayMemberScreen(user, member) {
   startGroupCountListener();
   startStudyContentListener();
 
-  showSection(takePendingSection(), { replace: true });
+  try {
+    const { fullName = "", groupId = "" } = member;
+    localStorage.setItem(PROFILE_KEY, JSON.stringify({ uid: user.uid, fullName, groupId }));
+  } catch {}
   markAuthReady(true);
+
+  if (next && page === "account") {
+    window.location.replace(next);
+    return;
+  }
+
+  document.querySelectorAll("[data-first-name]").forEach(el => {
+    const first = (member.fullName || "").trim().split(/\s+/)[0];
+    el.textContent = first ? `, ${first}` : "";
+  });
+  if (page === "chat") prepareChat();
 }
 
 // ======================================================
@@ -699,15 +634,25 @@ onAuthStateChanged(auth, async user => {
       memberGroupsContent.hidden = true;
     }
 
+    markAuthReady(false);
+    if (isProtected) {
+      goToSignIn();
+      return;
+    }
     document.body.classList.add("auth-locked");
     showMembershipChoice();
     hide($("member-dashboard"));
-    showSection("home", { replace: true });
-    markAuthReady(false);
     return;
   }
 
   if (registrationInProgress) return;
+
+  // Show what we already know at once; the fresh profile follows.
+  const remembered = savedMember();
+  if (remembered?.uid === user.uid) {
+    currentMember = remembered;
+    document.documentElement.classList.remove("auth-pending");
+  }
 
   try {
     const profile = await getDoc(doc(db, "members", user.uid));
@@ -727,7 +672,13 @@ onAuthStateChanged(auth, async user => {
     await displayMemberScreen(user, currentMember);
   } catch (error) {
     console.error("Profile verification error:", error);
-    markAuthReady(false);
+    document.documentElement.classList.remove("auth-pending");
+
+    // Offline: carry on with the remembered profile.
+    if (currentMember) {
+      if (page === "chat") prepareChat();
+      return;
+    }
 
     currentMember = null;
     hide($("admin-editor"));
@@ -904,6 +855,13 @@ function renderStoryAndQuestions(content) {
         storyCard.appendChild(element);
       });
   }
+
+  document.querySelectorAll("[data-weekly-title]").forEach(el => {
+    el.textContent = content.title || defaultContent.title;
+  });
+  document.querySelectorAll("[data-weekly-subtitle]").forEach(el => {
+    el.textContent = content.subtitle || defaultContent.subtitle;
+  });
 
   // Render Bible verses
   const versesDisplay = $("bible-verses-display");
@@ -1751,11 +1709,3 @@ chatField(
 
 renderStoryAndQuestions(defaultContent);
 addGroupIcons();
-
-// Returning members see the splash until Firebase restores their session;
-// everyone else gets the page (or the sign-in screen) right away.
-if (!document.documentElement.classList.contains("auth-pending")) {
-  showSection(isRoutableSection(pendingSection) ? pendingSection : "home", {
-    replace: true
-  });
-}

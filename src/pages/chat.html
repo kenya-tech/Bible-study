@@ -1,0 +1,100 @@
+<section id="public-chat" class="page-section active-section">
+            <div class="section-container">
+                <div class="section-heading">
+                    <span class="section-label">COMMUNITY CONVERSATION</span>
+                    <h2>Public Chat</h2>
+                    <p>Share reflections, ask questions and encourage one another in faith.</p>
+                    </div>
+
+                <div class="chat-card">
+                    <div class="chat-header">
+                        <div>
+                            <h3>St. Monica LK3C Community</h3>
+                            <p>Be respectful, kind and considerate to everyone.</p>
+                        </div>
+                        <span class="chat-live-indicator"><span class="chat-live-dot"></span> Community</span>
+                    </div>
+
+                    <!-- CHAT JOIN / USER NAME -->
+                    <div id="chat-join-panel" class="chat-join-panel">
+                        <span class="chat-join-icon"><i data-lucide="messages-square"></i></span>
+                        <h3>Join the conversation</h3>
+                        <p>Choose the name you want other members to see.</p>
+
+                        <form id="chat-join-form">
+                            <label for="chat-display-name">Your chat name</label>
+                            <input
+                                type="text"
+                                id="chat-display-name"
+                                maxlength="40"
+                                placeholder="Enter your name"
+                                autocomplete="nickname"
+                                required>
+
+                            <button type="submit" id="chat-join-btn" class="primary-button">
+                                Join Chat
+                            </button>
+                        </form>
+
+                        <p id="chat-join-message" role="status" aria-live="polite"></p>
+                    </div>
+
+                    <!-- CHAT MESSAGES -->
+                    <div id="chat-room" class="chat-room" hidden>
+                        <div class="chat-room-top">
+                            <span id="chat-current-user">Chat participant</span>
+                            <button type="button" id="chat-change-name-btn" class="text-button">
+                                Change name
+                            </button>
+                        </div>
+
+                        <div
+                            id="chat-messages"
+                            class="chat-messages"
+                            role="log"
+                            aria-live="polite"
+                            aria-relevant="additions text">
+                            <p class="chat-empty-state">
+                                Your community conversation will appear here.
+                            </p>
+                        </div>
+
+                        <!-- REPLY PREVIEW -->
+                        <div id="chat-reply-preview" class="chat-reply-preview" hidden>
+                            <div>
+                                <span>Replying to <strong id="chat-reply-name"></strong></span>
+                                <p id="chat-reply-text"></p>
+                            </div>
+                            <button
+                                type="button"
+                                id="chat-cancel-reply-btn"
+                                aria-label="Cancel reply">
+                                <i data-lucide="x"></i>
+                            </button>
+                        </div>
+
+                        <!-- SEND MESSAGE -->
+                        <form id="chat-message-form" class="chat-message-form">
+                            <label for="chat-message-input" class="visually-hidden">
+                                Write a message
+                            </label>
+                            <textarea
+                                id="chat-message-input"
+                                rows="2"
+                                maxlength="1500"
+                                placeholder="Write a message..."
+                                required></textarea>
+
+                            <button
+                                type="submit"
+                                id="chat-send-btn"
+                                class="primary-button">
+                                <i data-lucide="send-horizontal" class="btn-icon"></i> Send
+                            </button>
+                        </form>
+
+                        <p id="chat-message-status" role="status" aria-live="polite"></p>
+                    </div>
+                </div>
+            </div>
+        </section>

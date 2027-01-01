@@ -1,0 +1,52 @@
+<section id="bible" class="page-section active-section">
+            <div class="section-container">
+                <div class="section-heading">
+                    <span class="section-label">THE WORD</span>
+                    <h2>Holy Bible</h2>
+                    <p>Read all 73 books, search names and words, or explore what Scripture says about what you are facing.</p>
+                </div>
+                <div class="bible-wrap">
+
+                <div class="bible-tabs" role="tablist">
+                    <button type="button" role="tab" data-bible-tab="read" aria-selected="true">Read</button>
+                    <button type="button" role="tab" data-bible-tab="search" aria-selected="false">Search</button>
+                </div>
+                <p id="bible-status" class="bible-note" role="status"></p>
+
+                <div class="bible-box" data-bible-panel="read">
+                    <div class="bible-row">
+                        <select id="bible-book" aria-label="Book"></select>
+                        <select id="bible-chapter" aria-label="Chapter"></select>
+                    </div>
+                    <div id="bible-text"></div>
+                    <div class="bible-pager">
+                        <button type="button" class="bible-button" id="bible-prev">&lsaquo; Previous</button>
+                        <button type="button" class="bible-button" id="bible-next">Next &rsaquo;</button>
+                    </div>
+                </div>
+
+                <div class="bible-box" data-bible-panel="search" hidden>
+                    <form id="bible-search-form" class="bible-row">
+                        <input id="bible-query" type="search" placeholder="Proverbs 27, John 3:16 or Ruth" aria-label="Reference, name or word">
+                        <select id="bible-filter" aria-label="Where to search">
+                            <option value="all">Whole Bible</option>
+                            <option value="ot">Old Testament</option>
+                            <option value="nt">New Testament</option>
+                        </select>
+                        <button type="submit" class="bible-button primary">Search</button>
+                    </form>
+                    <div class="bible-chips">
+                        <button type="button" class="bible-chip" data-name="Mary">Mary</button>
+                        <button type="button" class="bible-chip" data-name="Joseph">Joseph</button>
+                        <button type="button" class="bible-chip" data-name="Peter">Peter</button>
+                        <button type="button" class="bible-chip" data-name="Ruth">Ruth</button>
+                        <button type="button" class="bible-chip" data-name="David, Jonathan">David, Jonathan</button>
+                    </div>
+                    <p class="bible-note">Type a chapter or verse to open it, such as Proverbs 27. Separate names with a comma to find verses that mention all of them. Tap a verse to read its chapter.</p>
+                    <div id="bible-results" aria-live="polite"></div>
+                </div>
+
+                <p class="bible-note">Text: Catholic Public Domain Version. Psalm numbers may be one lower than in other Bibles.</p>
+                </div>
+            </div>
+        </section>

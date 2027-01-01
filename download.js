@@ -68,7 +68,7 @@ async function refresh() {
   message.textContent = "";
   bibleFields.hidden = what.value !== "bible";
   prayerFields.hidden = what.value !== "prayers";
-  if (what.value === "bible" && !book.length) {
+  if (what.value === "bible" && !book.length && dialog.open) {
     try {
       await loadBible();
       bible.forEach(([name], i) => book.add(new Option(name, i)));
@@ -78,12 +78,20 @@ async function refresh() {
 }
 what.onchange = refresh;
 
+// offer only what this page can produce
+const has = { bible: "#bible-text", prayers: "#prayers", study: "#story", results: "#bible-results, #topic-results" };
+[...what.options].forEach(o => {
+  if (o.value !== "bible" && !document.querySelector(has[o.value])) o.remove();
+  else if (o.value === "bible" && !document.querySelector(has.bible)) o.remove();
+});
+refresh();
+
 fab.onclick = () => {
   const names = [...document.querySelectorAll("#prayers .prayer-card h3")].map(h => h.textContent);
   prayer.replaceChildren(new Option("All prayers", "all"), ...names.map((n, i) => new Option(n, i)));
   const page = document.body.dataset.section;
   if (page === "prayers") what.value = "prayers";
-  if (page === "story" || page === "questions") what.value = "study";
+  if (page === "study") what.value = "study";
   dialog.showModal();
   refresh();
 };

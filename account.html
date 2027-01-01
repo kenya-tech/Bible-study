@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<!-- Built by tools/build.py from src/pages. Do not edit by hand. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0c0716">
+    <meta name="app-version" content="2027.01.02-1">
+    <meta name="description" content="St. Monica LK3C: Scripture, study, prayer and community at Lower Kabete Campus.">
+    <title>Account | St. Monica LK3C</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-180.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+    <link rel="stylesheet" href="app.css?v=2027.01.02-1">
+    <link rel="stylesheet" href="auth.css?v=2027.01.02-1">
+</head>
+<body class="page-account" data-page="account" data-section="account">
+    <script>
+        try {
+            if (false ? !localStorage.getItem("stmonica-signed-in") : localStorage.getItem("stmonica-signed-in")) {
+                document.documentElement.classList.add("auth-pending");
+                setTimeout(function () { document.documentElement.classList.remove("auth-pending"); }, 8000);
+            }
+        } catch (e) {}
+    </script>
+    <div class="app-splash" aria-hidden="true"><img src="assets/emblem.png" alt="" width="120" height="120"></div>
+
+    <header class="top">
+        <a class="brand" href="home.html"><img src="assets/emblem.png" alt="" width="38" height="38"><span>St. Monica LK3C</span></a>
+        <nav class="top-nav" aria-label="Sections"><a href="bible.html" data-nav="bible"><span>Bible</span></a><a href="study.html" data-nav="study"><span>Study</span></a><a href="reflections.html" data-nav="reflections"><span>Reflections</span></a><a href="prayers.html" data-nav="prayers"><span>Prayer</span></a><a href="community.html" data-nav="community"><span>Community</span></a><a href="chat.html" data-nav="chat"><span>Chat</span></a></nav>
+        <a class="account-link" href="account.html" aria-label="Account"><i data-lucide="circle-user-round"></i></a>
+    </header>
+
+    <div class="trail">
+        <button type="button" data-go="back" aria-label="Back"><i data-lucide="arrow-left"></i></button>
+        <button type="button" data-go="forward" aria-label="Forward"><i data-lucide="arrow-right"></i></button>
+        <a href="home.html" aria-label="Home"><i data-lucide="house"></i></a>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="home.html">Home</a><i>/</i><span aria-current="page">Account</span></nav>
+    </div>
+    <div class="read-progress" aria-hidden="true"><span></span></div>
+
+    <main>
+        <h1 class="visually-hidden">Account</h1>
+<section id="membership" class="page-section active-section">
+            <div class="section-container">
+
+                <!-- SIGN-IN EXPERIENCE (welcome, register, log in) -->
+                <div class="signin-shell">
+                    <div class="signin-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+                    <aside class="signin-hero">
+                        <div class="signin-brand">
+                            <img src="assets/emblem.png" alt="" class="signin-logo" width="64" height="64">
+                            <span>
+                                <strong>St. Monica LK3C</strong>
+                                <small>Catholic Campus Community</small>
+                            </span>
+                        </div>
+
+                        <div class="signin-hero-body">
+                            <span class="signin-pill"><i data-lucide="sparkles"></i> Weekly Bible study · Lower Kabete</span>
+                            <h1>Grow in faith.<br><span class="signin-gradient">Walk in purpose.</span></h1>
+                            <p class="signin-lead">
+                                Life brings questions. Faith gives us a place to reflect,
+                                listen, learn and grow together.
+                            </p>
+
+                            <ul class="signin-features">
+                                <li>
+                                    <span class="signin-feature-icon"><i data-lucide="book-open-text"></i></span>
+                                    <span><strong>Weekly stories</strong>Real-life reflections rooted in Scripture</span>
+                                </li>
+                                <li>
+                                    <span class="signin-feature-icon"><i data-lucide="messages-square"></i></span>
+                                    <span><strong>Honest conversations</strong>Discuss questions with your group</span>
+                                </li>
+                                <li>
+                                    <span class="signin-feature-icon"><i data-lucide="hand-heart"></i></span>
+                                    <span><strong>Pray together</strong>Traditional prayers and fellowship</span>
+                                </li>
+                            </ul>
+
+                            <figure class="signin-verse">
+                                <i data-lucide="quote"></i>
+                                <blockquote>For where two or three gather in my name, there am I with them.</blockquote>
+                                <figcaption>Matthew 18:20</figcaption>
+                            </figure>
+                        </div>
+
+                        <div class="signin-hero-foot">
+                            <div class="signin-avatars" aria-hidden="true">
+                                <span title="St. Charles Lwanga"><i data-lucide="cross"></i></span>
+                                <span title="St. Williams"><i data-lucide="bird"></i></span>
+                                <span title="St. Camillas"><i data-lucide="book-open"></i></span>
+                                <span title="St. Mathias Mulumba"><i data-lucide="hand-heart"></i></span>
+                                <span title="St. Vincent"><i data-lucide="sparkles"></i></span>
+                            </div>
+                            <span>5 Bible study groups · University of Nairobi</span>
+                        </div>
+                    </aside>
+
+                    <div class="signin-panel">
+                        <div class="signin-card">
+
+                            <!-- WELCOME -->
+                            <div id="membership-choice" class="signin-view">
+                                <div class="signin-heading">
+                                    <span class="signin-kicker">Welcome</span>
+                                    <h2>Your journey starts here.</h2>
+                                    <p>Create an account to join your Bible study group, or sign in to continue.</p>
+                                </div>
+
+                                <div class="signin-options">
+                                    <button type="button" id="show-register-btn" class="signin-option signin-option-primary">
+                                        <span class="signin-option-icon"><i data-lucide="user-plus"></i></span>
+                                        <span class="signin-option-text">
+                                            <strong>Create an account</strong>
+                                            <small>Join a Bible study group in under a minute</small>
+                                        </span>
+                                        <i data-lucide="arrow-right" class="signin-option-arrow"></i>
+                                    </button>
+                                    <button type="button" id="show-login-btn" class="signin-option">
+                                        <span class="signin-option-icon"><i data-lucide="log-in"></i></span>
+                                        <span class="signin-option-text">
+                                            <strong>Sign in</strong>
+                                            <small>Welcome back — pick up where you left off</small>
+                                        </span>
+                                        <i data-lucide="arrow-right" class="signin-option-arrow"></i>
+                                    </button>
+                                </div>
+
+                                <div class="signin-divider"><span>Connect with us</span></div>
+
+                                <div class="signin-socials">
+                                    <a class="signin-social signin-social-whatsapp"
+                                       href="https://wa.me/254797147255?text=Hello%20St.%20Monica%20LK3C"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i data-lucide="message-circle"></i> WhatsApp
+                                    </a>
+                                    <a class="signin-social signin-social-youtube"
+                                       href="https://youtube.com/@st.monicacatholiccommunity4639?si=_MJRL7lrXqavxk1B"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i data-lucide="youtube"></i> YouTube
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- REGISTER / LOG IN FORMS -->
+                            <div id="membership-forms" class="signin-view" hidden>
+                                <button type="button" class="back-to-choice signin-back">
+                                    <i data-lucide="arrow-left"></i> Back
+                                </button>
+
+                                <div class="signin-tabs" role="tablist" aria-label="Account">
+                                    <button type="button" id="switch-to-login-btn" role="tab">Sign in</button>
+                                    <button type="button" id="switch-to-register-btn" role="tab">Create account</button>
+                                </div>
+
+                                <!-- LOG IN -->
+                                <form id="membership-login-form" class="signin-form" hidden>
+                                    <div class="signin-heading">
+                                        <h3>Welcome back.</h3>
+                                        <p>Sign in with your registered phone number and password.</p>
+                                    </div>
+
+                                    <div class="signin-field">
+                                        <label for="login-member-phone">Phone number</label>
+                                        <div class="signin-input">
+                                            <i data-lucide="phone"></i>
+                                            <input type="tel" id="login-member-phone" name="phoneNumber"
+                                                placeholder="0712 345 678" autocomplete="tel" maxlength="20" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="signin-field">
+                                        <label for="login-member-password">Password</label>
+                                        <div class="signin-input">
+                                            <i data-lucide="lock"></i>
+                                            <input type="password" id="login-member-password" name="password"
+                                                placeholder="Enter your password" autocomplete="current-password" required>
+                                            <button type="button" class="signin-reveal" data-reveal="login-member-password" aria-label="Show password">
+                                                <i data-lucide="eye"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" id="membership-login-submit" class="signin-submit">
+                                        Sign in <i data-lucide="arrow-right"></i>
+                                    </button>
+                                    <p id="membership-login-message" class="signin-message" role="status" aria-live="polite"></p>
+                                </form>
+
+                                <!-- REGISTER -->
+                                <form id="membership-form" class="signin-form" hidden>
+                                    <div class="signin-heading">
+                                        <h3>Create your account.</h3>
+                                        <p>Fill in your details and choose the group you'd like to join.</p>
+                                    </div>
+
+                                    <div class="signin-field">
+                                        <label for="member-full-name">Full name</label>
+                                        <div class="signin-input">
+                                            <i data-lucide="user-round"></i>
+                                            <input type="text" id="member-full-name" name="fullName"
+                                                placeholder="Your full name" autocomplete="name" minlength="2" maxlength="80" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="signin-field">
+                                        <label for="member-phone">Phone number</label>
+                                        <div class="signin-input">
+                                            <i data-lucide="phone"></i>
+                                            <input type="tel" id="member-phone" name="phoneNumber"
+                                                placeholder="0712 345 678" autocomplete="tel" maxlength="20" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="signin-field">
+                                        <label for="member-password">Create a password</label>
+                                        <div class="signin-input">
+                                            <i data-lucide="lock"></i>
+                                            <input type="password" id="member-password" name="password"
+                                                placeholder="At least 6 characters" autocomplete="new-password" minlength="6" required>
+                                            <button type="button" class="signin-reveal" data-reveal="member-password" aria-label="Show password">
+                                                <i data-lucide="eye"></i>
+                                            </button>
+                                        </div>
+                                        <div class="signin-strength" data-strength="0" aria-hidden="true">
+                                            <span></span><span></span><span></span>
+                                            <em></em>
+                                        </div>
+                                    </div>
+
+                                    <fieldset class="signin-field signin-groups">
+                                        <legend>Choose your Bible study group</legend>
+                                        <!-- script.js reads this select; the tiles below keep it in sync -->
+                                        <select id="member-group" name="groupId" class="visually-hidden" tabindex="-1" aria-hidden="true">
+                                            <option value="">Select your group</option>
+                                            <option value="charles-lwanga">St. Charles Lwanga</option>
+                                            <option value="st-williams">St. Williams</option>
+                                            <option value="st-camillas">St. Camillas</option>
+                                            <option value="mathias-mulumba">St. Mathias Mulumba</option>
+                                            <option value="st-vincent">St. Vincent</option>
+                                        </select>
+                                        <div class="signin-group-grid">
+                                            <label class="signin-group">
+                                                <input type="radio" name="groupChoice" value="charles-lwanga" required>
+                                                <span class="signin-group-icon"><i data-lucide="cross"></i></span>
+                                                <span class="signin-group-name">St. Charles Lwanga</span>
+                                                <span class="signin-group-check"><i data-lucide="check"></i></span>
+                                            </label>
+                                            <label class="signin-group">
+                                                <input type="radio" name="groupChoice" value="st-williams" required>
+                                                <span class="signin-group-icon"><i data-lucide="bird"></i></span>
+                                                <span class="signin-group-name">St. Williams</span>
+                                                <span class="signin-group-check"><i data-lucide="check"></i></span>
+                                            </label>
+                                            <label class="signin-group">
+                                                <input type="radio" name="groupChoice" value="st-camillas" required>
+                                                <span class="signin-group-icon"><i data-lucide="book-open"></i></span>
+                                                <span class="signin-group-name">St. Camillas</span>
+                                                <span class="signin-group-check"><i data-lucide="check"></i></span>
+                                            </label>
+                                            <label class="signin-group">
+                                                <input type="radio" name="groupChoice" value="mathias-mulumba" required>
+                                                <span class="signin-group-icon"><i data-lucide="hand-heart"></i></span>
+                                                <span class="signin-group-name">St. Mathias Mulumba</span>
+                                                <span class="signin-group-check"><i data-lucide="check"></i></span>
+                                            </label>
+                                            <label class="signin-group">
+                                                <input type="radio" name="groupChoice" value="st-vincent" required>
+                                                <span class="signin-group-icon"><i data-lucide="sparkles"></i></span>
+                                                <span class="signin-group-name">St. Vincent</span>
+                                                <span class="signin-group-check"><i data-lucide="check"></i></span>
+                                            </label>
+                                        </div>
+                                    </fieldset>
+
+                                    <button type="submit" id="membership-submit" class="signin-submit">
+                                        Create account <i data-lucide="arrow-right"></i>
+                                    </button>
+                                    <p id="membership-message" class="signin-message" role="status" aria-live="polite"></p>
+                                </form>
+                            </div>
+                        </div>
+
+                        <p class="signin-foot">
+                            <i data-lucide="map-pin"></i> Lower Kabete Campus · University of Nairobi
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STATUS MESSAGE -->
+                <div
+                    id="membership-status"
+                    class="membership-status"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+                <!-- PROFILE (signed-in members) -->
+                <div id="member-dashboard" class="profile" hidden>
+                    <div class="dashboard-header profile-hero">
+                        <div class="profile-avatar" id="profile-avatar" aria-hidden="true">M</div>
+                        <span class="section-label">YOUR PROFILE</span>
+                        <h2 id="dashboard-member-name">Member</h2>
+                        <p class="profile-sub">
+                            <i data-lucide="users"></i>
+                            <span id="dashboard-group-name">Your group</span>
+                        </p>
+                        <div class="profile-chips">
+                            <span class="profile-chip"><i data-lucide="badge-check"></i> <span id="profile-role">Member</span></span>
+                            <span class="profile-chip" id="profile-since" hidden><i data-lucide="calendar"></i> <span></span></span>
+                        </div>
+                    </div>
+
+                    <div class="profile-grid">
+                        <article class="profile-card profile-card-group">
+                            <span class="profile-card-icon" id="profile-group-icon"><i data-lucide="users"></i></span>
+                            <span class="profile-kicker">Your Bible study group</span>
+                            <h3 id="profile-group-title">Your group</h3>
+                            <p class="profile-count"><i data-lucide="user-round-check"></i> <span id="profile-group-count">Members loading…</span></p>
+                        </article>
+
+                        <article class="profile-card">
+                            <span class="profile-kicker">This week's study</span>
+                            <h3>Keep growing</h3>
+                            <ol class="profile-steps">
+                                <li><a href="study.html"><span><i data-lucide="book-open"></i></span> Read the story <i data-lucide="chevron-right"></i></a></li>
+                                <li><a href="study.html#questions"><span><i data-lucide="messages-square"></i></span> Reflect on the questions <i data-lucide="chevron-right"></i></a></li>
+                                <li><a href="chat.html"><span><i data-lucide="message-circle"></i></span> Discuss in the chat <i data-lucide="chevron-right"></i></a></li>
+                            </ol>
+                        </article>
+
+                        <article class="profile-card">
+                            <span class="profile-kicker">Stay connected</span>
+                            <h3>Community</h3>
+                            <div class="profile-links">
+                                <a href="prayers.html"><i data-lucide="hand-heart"></i> Prayers</a>
+                                <a href="https://wa.me/254797147255?text=Hello%20St.%20Monica%20LK3C" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle"></i> WhatsApp</a>
+                                <a href="https://youtube.com/@st.monicacatholiccommunity4639?si=_MJRL7lrXqavxk1B" target="_blank" rel="noopener noreferrer"><i data-lucide="youtube"></i> YouTube</a>
+                            </div>
+                            <button type="button" id="member-logout-btn" class="profile-logout">
+                                <i data-lucide="log-out"></i> Sign out
+                            </button>
+                        </article>
+                    </div>
+                </div>
+
+<!-- BIBLE STUDY GROUP MEMBER COUNTS -->
+<div id="member-groups-content" class="member-groups-content" hidden>
+
+    <div class="section-heading">
+        <span class="section-label">OUR COMMUNITY</span>
+        <h2>Bible study groups</h2>
+        <p>See how our community is growing. Your group is highlighted.</p>
+    </div>
+
+    <div class="group-grid">
+
+        <div class="group-card" data-group="charles-lwanga">
+            <h3>St. Charles Lwanga</h3>
+            <span class="group-count" id="count-charles-lwanga">
+                Members: 0
+            </span>
+        </div>
+
+        <div class="group-card" data-group="st-williams">
+            <h3>St. Williams</h3>
+            <span class="group-count" id="count-st-williams">
+                Members: 0
+            </span>
+        </div>
+
+        <div class="group-card" data-group="st-camillas">
+            <h3>St. Camillas</h3>
+            <span class="group-count" id="count-st-camillas">
+                Members: 0
+            </span>
+        </div>
+
+        <div class="group-card" data-group="mathias-mulumba">
+            <h3>St. Mathias Mulumba</h3>
+            <span class="group-count" id="count-mathias-mulumba">
+                Members: 0
+            </span>
+        </div>
+
+        <div class="group-card" data-group="st-vincent">
+            <h3>St. Vincent</h3>
+            <span class="group-count" id="count-st-vincent">
+                Members: 0
+            </span>
+        </div>
+
+    </div>
+</div>
+
+                <!-- ADMIN EDITOR -->
+                <div id="admin-editor" class="admin-editor" hidden>
+                    <div class="admin-editor-header">
+                        <div>
+                            <span class="section-label">ADMINISTRATION</span>
+                            <h2>Manage Bible Study Content</h2>
+                            <p>Edit the weekly story and reflection questions shown to members.</p>
+                        </div>
+                        <span class="admin-label">Admin only</span>
+                    </div>
+
+                    <form id="admin-content-form">
+                        <div class="admin-field">
+                            <label for="admin-story-title">Story title</label>
+                            <input
+                                type="text"
+                                id="admin-story-title"
+                                maxlength="150"
+                                placeholder="Enter the story title"
+                                required>
+                        </div>
+
+                        <div class="admin-field">
+                            <label for="admin-story-subtitle">Story subtitle</label>
+                            <input
+                                type="text"
+                                id="admin-story-subtitle"
+                                maxlength="250"
+                                placeholder="A short description">
+                        </div>
+
+<div class="admin-field">
+    <label for="admin-bible-verses">Bible Verses</label>
+    <textarea
+        id="admin-bible-verses"
+        rows="5"
+        maxlength="3000"
+        placeholder="Enter Bible verses, one per line"></textarea>
+</div>
+
+                        <div class="admin-field">
+                            <label for="admin-story-content">Story content</label>
+                            <textarea
+                                id="admin-story-content"
+                                rows="15"
+                                placeholder="Write the complete Bible study story here..."
+                                required></textarea>
+                        </div>
+
+                        <div class="admin-questions-fields">
+                            <h3>Reflection Questions</h3>
+
+                            <div class="admin-field">
+                                <label for="admin-question-1">Question 1</label>
+                                <textarea id="admin-question-1" rows="3" required></textarea>
+                            </div>
+
+                            <div class="admin-field">
+                                <label for="admin-question-2">Question 2</label>
+                                <textarea id="admin-question-2" rows="3" required></textarea>
+                            </div>
+
+                            <div class="admin-field">
+                                <label for="admin-question-3">Question 3</label>
+                                <textarea id="admin-question-3" rows="3" required></textarea>
+                            </div>
+
+                            <div class="admin-field">
+                                <label for="admin-question-4">Question 4</label>
+                                <textarea id="admin-question-4" rows="3" required></textarea>
+                            </div>
+
+                            <div class="admin-field">
+                                <label for="admin-question-5">Question 5</label>
+                                <textarea id="admin-question-5" rows="3" required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="admin-editor-actions">
+                            <button type="submit" id="admin-save-btn" class="primary-button">
+                                Save Changes
+                            </button>
+                            <button type="button" id="admin-reset-btn" class="secondary-button">
+                                Reset Form
+                            </button>
+                        </div>
+
+                        <p id="admin-editor-message" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <div class="more-sheet" id="more-sheet" hidden><a href="reflections.html" data-nav="reflections"><i data-lucide="sparkles"></i><span>Reflections</span></a><a href="community.html" data-nav="community"><i data-lucide="users"></i><span>Community</span></a><a href="chat.html" data-nav="chat"><i data-lucide="messages-square"></i><span>Chat</span></a><a href="support.html" data-nav="support"><i data-lucide="heart"></i><span>Support</span></a><a href="account.html" data-nav="account" aria-current="page"><i data-lucide="circle-user-round"></i><span>Account</span></a></div>
+    <nav class="tabs" aria-label="Main"><a href="home.html" data-nav="home"><i data-lucide="house"></i><span>Home</span></a><a href="bible.html" data-nav="bible"><i data-lucide="book"></i><span>Bible</span></a><a href="study.html" data-nav="study"><i data-lucide="book-open"></i><span>Study</span></a><a href="prayers.html" data-nav="prayers"><i data-lucide="hand-heart"></i><span>Prayer</span></a><button type="button" id="more-button" aria-expanded="false" aria-controls="more-sheet"><i data-lucide="menu"></i><span>More</span></button></nav>
+
+    <script src="vendor/lucide.min.js"></script>
+    <script src="modern.js?v=2027.01.02-1" defer></script>
+    <script type="module" src="script.js?v=2027.01.02-1"></script>
+    <script type="module" src="app.js?v=2027.01.02-1"></script>
+</body>
+</html>
