@@ -40,7 +40,7 @@ if (!enabled) {
   button.disabled = true;
   say("M-Pesa support is not switched on yet. Please check back soon.");
 } else if (!LIVE) {
-  say("Test mode: this is not a real payment.");
+  say("Private test page. Once your server is set to production, payments here are real.");
 }
 
 async function call(path, body) {

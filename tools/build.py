@@ -6,7 +6,7 @@ To publish a release, change VERSION first. No packages are needed.
 """
 import pathlib
 
-VERSION = "2027.01.02-3"
+VERSION = "2027.01.02-4"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # key: (file, short name, page title, needs sign-in, extra scripts)

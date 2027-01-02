@@ -1,6 +1,6 @@
 // Service worker: makes the site installable and keeps it readable offline.
 // Built into /sw.js by tools/build.py.
-const VERSION = "2027.01.02-3";
+const VERSION = "2027.01.02-4";
 const SHELL = `stmonica-${VERSION}`;
 const KEEP = "stmonica-library"; // Bible text, fonts and Firebase code
 const FILES = [
@@ -15,17 +15,17 @@ const FILES = [
   "chat.html",
   "support.html",
   "account.html",
-  "app.css?v=2027.01.02-3",
-  "bible/bible.css?v=2027.01.02-3",
-  "modern.js?v=2027.01.02-3",
-  "script.js?v=2027.01.02-3",
-  "app.js?v=2027.01.02-3",
-  "landing.js?v=2027.01.02-3",
-  "home.js?v=2027.01.02-3",
-  "bible/bible.js?v=2027.01.02-3",
-  "prayers.js?v=2027.01.02-3",
-  "donate.js?v=2027.01.02-3",
-  "download.js?v=2027.01.02-3",
+  "app.css?v=2027.01.02-4",
+  "bible/bible.css?v=2027.01.02-4",
+  "modern.js?v=2027.01.02-4",
+  "script.js?v=2027.01.02-4",
+  "app.js?v=2027.01.02-4",
+  "landing.js?v=2027.01.02-4",
+  "home.js?v=2027.01.02-4",
+  "bible/bible.js?v=2027.01.02-4",
+  "prayers.js?v=2027.01.02-4",
+  "donate.js?v=2027.01.02-4",
+  "download.js?v=2027.01.02-4",
   "bible/topics.js",
   "vendor/lucide.min.js",
   "vendor/jspdf.umd.min.js",
