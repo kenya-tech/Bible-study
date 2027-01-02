@@ -5,14 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#040b14">
-    <meta name="app-version" content="2027.01.02-2">
+    <meta name="app-version" content="2027.01.02-3">
     <meta name="description" content="St. Monica LK3C: Scripture, study, prayer and community at Lower Kabete Campus.">
     <title>Account | St. Monica LK3C</title>
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" type="image/png" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/apple-180.png">
 
-    <link rel="stylesheet" href="app.css?v=2027.01.02-2">
+    <link rel="stylesheet" href="app.css?v=2027.01.02-3">
 </head>
 <body class="page-account" data-page="account" data-section="account" data-protected>
     <script>
@@ -168,9 +168,7 @@
                             <input
                                 type="text"
                                 id="admin-story-title"
-                                maxlength="150"
-                                placeholder="Enter the story title"
-                                required>
+                                placeholder="Enter the story title">
                         </div>
 
                         <div class="admin-field">
@@ -178,7 +176,6 @@
                             <input
                                 type="text"
                                 id="admin-story-subtitle"
-                                maxlength="250"
                                 placeholder="A short description">
                         </div>
 
@@ -187,8 +184,7 @@
     <textarea
         id="admin-bible-verses"
         rows="5"
-        maxlength="3000"
-        placeholder="Enter Bible verses, one per line"></textarea>
+        placeholder="Any format. Leave an empty line between verses."></textarea>
 </div>
 
                         <div class="admin-field">
@@ -196,37 +192,13 @@
                             <textarea
                                 id="admin-story-content"
                                 rows="15"
-                                placeholder="Write the complete Bible study story here..."
-                                required></textarea>
+                                placeholder="Write the complete Bible study story here..."></textarea>
                         </div>
 
                         <div class="admin-questions-fields">
                             <h3>Reflection Questions</h3>
-
-                            <div class="admin-field">
-                                <label for="admin-question-1">Question 1</label>
-                                <textarea id="admin-question-1" rows="3" required></textarea>
-                            </div>
-
-                            <div class="admin-field">
-                                <label for="admin-question-2">Question 2</label>
-                                <textarea id="admin-question-2" rows="3" required></textarea>
-                            </div>
-
-                            <div class="admin-field">
-                                <label for="admin-question-3">Question 3</label>
-                                <textarea id="admin-question-3" rows="3" required></textarea>
-                            </div>
-
-                            <div class="admin-field">
-                                <label for="admin-question-4">Question 4</label>
-                                <textarea id="admin-question-4" rows="3" required></textarea>
-                            </div>
-
-                            <div class="admin-field">
-                                <label for="admin-question-5">Question 5</label>
-                                <textarea id="admin-question-5" rows="3" required></textarea>
-                            </div>
+                            <div id="admin-question-list"></div>
+                            <button type="button" id="admin-add-question" class="secondary-button">+ Add question</button>
                         </div>
 
                         <div class="admin-editor-actions">
@@ -250,8 +222,8 @@
     <nav class="tabs" aria-label="Main"><a href="home.html" data-nav="home"><i data-lucide="house"></i><span>Home</span></a><a href="bible.html" data-nav="bible"><i data-lucide="book"></i><span>Bible</span></a><a href="study.html" data-nav="study"><i data-lucide="book-open"></i><span>Study</span></a><a href="prayers.html" data-nav="prayers"><i data-lucide="hand-heart"></i><span>Prayer</span></a><button type="button" id="more-button" aria-expanded="false" aria-controls="more-sheet"><i data-lucide="menu"></i><span>More</span></button></nav>
 
     <script src="vendor/lucide.min.js"></script>
-    <script src="modern.js?v=2027.01.02-2" defer></script>
-    <script type="module" src="script.js?v=2027.01.02-2"></script>
-    <script type="module" src="app.js?v=2027.01.02-2"></script>
+    <script src="modern.js?v=2027.01.02-3" defer></script>
+    <script type="module" src="script.js?v=2027.01.02-3"></script>
+    <script type="module" src="app.js?v=2027.01.02-3"></script>
 </body>
 </html>

@@ -6,12 +6,12 @@ To publish a release, change VERSION first. No packages are needed.
 """
 import pathlib
 
-VERSION = "2027.01.02-2"
+VERSION = "2027.01.02-3"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # key: (file, short name, page title, needs sign-in, extra scripts)
 PAGES = {
-    "home": ("home.html", "Home", "Home", True, []),
+    "home": ("home.html", "Home", "Home", True, ["home.js"]),
     "bible": ("bible.html", "Bible", "Bible Library", True, ["bible/bible.js", "download.js"]),
     "study": ("study.html", "Study", "Bible Study", True, ["bible/bible.js", "download.js"]),
     "reflections": ("reflections.html", "Reflections", "Reflections", True, []),
@@ -146,7 +146,7 @@ def main():
     sw = (ROOT / "src/sw.js").read_text()
     files = ["./", "index.html", *[v[0] for v in PAGES.values()]]
     files += [f"{n}?v={VERSION}" for n in ["app.css", "bible/bible.css", "modern.js", "script.js", "app.js",
-                                          "landing.js", "bible/bible.js", "prayers.js", "donate.js", "download.js"]]
+                                          "landing.js", "home.js", "bible/bible.js", "prayers.js", "donate.js", "download.js"]]
     files += ["bible/topics.js", "vendor/lucide.min.js", "vendor/jspdf.umd.min.js", "assets/emblem.png",
               "manifest.webmanifest", "icons/icon-192.png"]
     files += sorted(f"fonts/{p.name}" for p in (ROOT / "fonts").glob("*.woff2"))

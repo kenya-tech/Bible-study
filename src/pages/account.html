@@ -125,9 +125,7 @@
                             <input
                                 type="text"
                                 id="admin-story-title"
-                                maxlength="150"
-                                placeholder="Enter the story title"
-                                required>
+                                placeholder="Enter the story title">
                         </div>
 
                         <div class="admin-field">
@@ -135,7 +133,6 @@
                             <input
                                 type="text"
                                 id="admin-story-subtitle"
-                                maxlength="250"
                                 placeholder="A short description">
                         </div>
 
@@ -144,8 +141,7 @@
     <textarea
         id="admin-bible-verses"
         rows="5"
-        maxlength="3000"
-        placeholder="Enter Bible verses, one per line"></textarea>
+        placeholder="Any format. Leave an empty line between verses."></textarea>
 </div>
 
                         <div class="admin-field">
@@ -153,37 +149,13 @@
                             <textarea
                                 id="admin-story-content"
                                 rows="15"
-                                placeholder="Write the complete Bible study story here..."
-                                required></textarea>
+                                placeholder="Write the complete Bible study story here..."></textarea>
                         </div>
 
                         <div class="admin-questions-fields">
                             <h3>Reflection Questions</h3>
-
-                            <div class="admin-field">
-                                <label for="admin-question-1">Question 1</label>
-                                <textarea id="admin-question-1" rows="3" required></textarea>
-                            </div>
-
-                            <div class="admin-field">
-                                <label for="admin-question-2">Question 2</label>
-                                <textarea id="admin-question-2" rows="3" required></textarea>
-                            </div>
-
-                            <div class="admin-field">
-                                <label for="admin-question-3">Question 3</label>
-                                <textarea id="admin-question-3" rows="3" required></textarea>
-                            </div>
-
-                            <div class="admin-field">
-                                <label for="admin-question-4">Question 4</label>
-                                <textarea id="admin-question-4" rows="3" required></textarea>
-                            </div>
-
-                            <div class="admin-field">
-                                <label for="admin-question-5">Question 5</label>
-                                <textarea id="admin-question-5" rows="3" required></textarea>
-                            </div>
+                            <div id="admin-question-list"></div>
+                            <button type="button" id="admin-add-question" class="secondary-button">+ Add question</button>
                         </div>
 
                         <div class="admin-editor-actions">

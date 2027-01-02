@@ -125,16 +125,16 @@ const BUILD = {
     return { file: chosen.length === 1 ? text(chosen[0].querySelector("h3")) : "Catholic Prayers", blocks };
   },
   async study() {
-    const title = text(document.querySelector("#story h2"));
+    const title = text(document.querySelector("#story h2")) || "Bible study";
     const blocks = [["title", title]];
     document.querySelectorAll("#story .story-card p").forEach(p => blocks.push(["body", text(p)]));
     blocks.push(["heading", "Scripture for reflection"]);
-    document.querySelectorAll("#story .verse-card").forEach(v => blocks.push(["body", text(v)]));
+    document.querySelectorAll("#story .verse-card > *").forEach(n => n.textContent.split("\n").filter(line => line.trim()).forEach(line => blocks.push(["body", line.trim()])));
     blocks.push(["heading", "Reflection questions"]);
     document.querySelectorAll("#questions .question-card").forEach(q => {
       const h = q.querySelector("h3"), p = q.querySelector("p");
       if (h) blocks.push(["sub", text(h)]);
-      if (p) blocks.push(["body", text(p)]);
+      if (p) p.textContent.split("\n").filter(line => line.trim()).forEach(line => blocks.push(["body", line.trim()]));
     });
     return { file: title, blocks };
   },

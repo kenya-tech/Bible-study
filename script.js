@@ -824,212 +824,117 @@ They both learned that life after campus is not simply about finding a job or be
 // 12. RENDER STORY AND QUESTIONS
 // ======================================================
 
-function getQuestionCards() {
-  return [...document.querySelectorAll("#questions .question-card")];
+const el = (tag, className, text) => {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+// blank lines separate paragraphs and verses; everything else is kept as typed
+const blocksOf = value => String(value ?? "").split(/\n[ \t]*\n/).filter(block => block.trim());
+
+// A first line like "John 3:16" is shown as the verse's heading. Nothing is removed.
+function toVerse(block) {
+  const lines = block.replace(/^\n+|\s+$/g, "").split("\n");
+  const heading = lines.length > 1 && lines[0].length <= 40 && /\d+\s*:\s*\d+/.test(lines[0]);
+  return heading
+    ? { reference: lines[0].trim(), text: lines.slice(1).join("\n") }
+    : { reference: "", text: lines.join("\n") };
 }
 
+// saved content may leave a part empty on purpose; only a missing part uses the default
+const part = (content, key) => content[key] ?? defaultContent[key];
 
 function renderStoryAndQuestions(content) {
+  const title = part(content, "title");
+  const subtitle = part(content, "subtitle");
   const storySection = $("story");
   const storyHeading = storySection?.querySelector(".section-heading h2");
   const storySubtitle = storySection?.querySelector(".section-heading p");
   const storyCard = storySection?.querySelector(".story-card");
 
-  if (storyHeading) {
-    storyHeading.textContent = content.title || defaultContent.title;
-  }
+  if (storyHeading) storyHeading.textContent = title;
+  if (storySubtitle) storySubtitle.textContent = subtitle;
+  storyCard?.replaceChildren(...blocksOf(part(content, "story")).map(text => el("p", "", text)));
 
-  if (storySubtitle) {
-    storySubtitle.textContent = content.subtitle || defaultContent.subtitle;
-  }
+  document.querySelectorAll("[data-weekly-title]").forEach(node => { node.textContent = title; });
+  document.querySelectorAll("[data-weekly-subtitle]").forEach(node => { node.textContent = subtitle; });
 
-  if (storyCard) {
-    storyCard.replaceChildren();
-
-    String(content.story || defaultContent.story)
-      .split(/\n\s*\n/)
-      .map(paragraph => paragraph.trim())
-      .filter(Boolean)
-      .forEach(paragraph => {
-        const element = document.createElement("p");
-        element.textContent = paragraph;
-        storyCard.appendChild(element);
-      });
-  }
-
-  document.querySelectorAll("[data-weekly-title]").forEach(el => {
-    el.textContent = content.title || defaultContent.title;
-  });
-  document.querySelectorAll("[data-weekly-subtitle]").forEach(el => {
-    el.textContent = content.subtitle || defaultContent.subtitle;
-  });
-
-  // Render Bible verses
   const versesDisplay = $("bible-verses-display");
-
   if (versesDisplay) {
-    versesDisplay.replaceChildren();
-
-    const verses =
-      Array.isArray(content.verses) && content.verses.length
-        ? content.verses
-        : defaultContent.verses || [];
-
-    verses.forEach(verse => {
-      const card = document.createElement("div");
-      card.className = "verse-card";
-
-      const reference = document.createElement("span");
-      reference.className = "verse-reference";
-      reference.textContent = verse.reference || "";
-
-      const text = document.createElement("p");
-      text.textContent = verse.text || "";
-
-      card.appendChild(reference);
-      card.appendChild(text);
-      versesDisplay.appendChild(card);
-    });
+    const verses = part(content, "verses");
+    versesDisplay.replaceChildren(...verses.map(verse => {
+      const card = el("div", "verse-card");
+      if (verse.reference) card.append(el("span", "verse-reference", verse.reference));
+      card.append(el("p", "", verse.text || ""));
+      return card;
+    }));
+    const wrapper = versesDisplay.closest(".verses-section");
+    if (wrapper) wrapper.hidden = !verses.length;
   }
 
-  // Render reflection questions
-  const cards = getQuestionCards();
-  const questions =
-    Array.isArray(content.questions) && content.questions.length
-      ? content.questions
-      : defaultContent.questions;
-
-  questions.forEach((question, index) => {
-    const card = cards[index];
-    if (!card) return;
-
-    const heading = card.querySelector("h3");
-    const paragraph = card.querySelector("p");
-
-    if (heading) {
-      heading.textContent = question.title || `Question ${index + 1}`;
-    }
-
-    if (paragraph) {
-      paragraph.textContent = question.text || "";
-    }
-  });
+  const list = document.querySelector("#questions .questions-list");
+  if (list) {
+    const questions = part(content, "questions");
+    list.replaceChildren(...questions.map((question, index) => {
+      const card = el("div", "question-card");
+      const body = el("div");
+      if (question.title) body.append(el("h3", "", question.title));
+      body.append(el("p", "", question.text || ""));
+      card.append(el("span", "question-number", String(index + 1).padStart(2, "0")), body);
+      return card;
+    }));
+    list.parentElement.querySelector(".section-heading").hidden = !questions.length;
+  }
 }
 
 // ======================================================
 // 13. ADMIN EDITOR: READ AND FILL FIELDS
 // ======================================================
 
-// Each admin-question-N textarea contains:
-// question title, a blank line, then the discussion prompt.
+// true from the first keystroke until saved or reset, so typing is never overwritten
+let adminDirty = false;
+const questionList = () => $("admin-question-list");
+const joined = (heading, text) => [heading, text].filter(Boolean).join("\n");
 
-
-function fillAdminForm(content) {
-  setFieldValue(
-    content.title || defaultContent.title,
-    "admin-story-title"
-  );
-
-  setFieldValue(
-    content.subtitle || defaultContent.subtitle,
-    "admin-story-subtitle"
-  );
-
-  setFieldValue(
-    content.story || defaultContent.story,
-    "admin-story-content",
-    "admin-story-text"
-  );
-
-  // Fill the Bible verses editor
-  const verses = Array.isArray(content.verses) && content.verses.length
-    ? content.verses
-    : defaultContent.verses;
-
-  setFieldValue(
-    verses.map(verse =>
-      `${verse.reference}\n${verse.text}`
-    ).join("\n\n"),
-    "admin-bible-verses"
-  );
-
-  defaultContent.questions.forEach((fallback, index) => {
-    const question = content.questions?.[index] || fallback;
-    const number = index + 1;
-
-    // Support separate fields if the HTML uses them.
-    const titleField = $(`admin-question-${number}-title`);
-    const textField = firstExistingId(
-      `admin-question-${number}-prompt`,
-      `admin-question-${number}-text`
-    );
-
-    if (titleField && textField) {
-      titleField.value = question.title || fallback.title;
-      textField.value = question.text || fallback.text;
-      return;
-    }
-
-    // Actual current HTML uses one textarea per question.
-    setFieldValue(
-      `${question.title || fallback.title}\n\n${question.text || fallback.text}`,
-      `admin-question-${number}`
-    );
-  });
+function addQuestionField(value = "") {
+  const row = el("div", "admin-question");
+  const box = el("textarea");
+  box.rows = 3;
+  box.value = value;
+  box.placeholder = "Type the question any way you like";
+  box.setAttribute("aria-label", "Question");
+  const remove = el("button", "admin-remove", "Remove");
+  remove.type = "button";
+  remove.addEventListener("click", () => { row.remove(); adminDirty = true; });
+  row.append(box, remove);
+  questionList()?.append(row);
+  return box;
 }
 
+function fillAdminForm(content) {
+  if (adminDirty || !questionList()) return;
+  setFieldValue(part(content, "title"), "admin-story-title");
+  setFieldValue(part(content, "subtitle"), "admin-story-subtitle");
+  setFieldValue(part(content, "story"), "admin-story-content");
+  setFieldValue(
+    part(content, "verses").map(verse => joined(verse.reference, verse.text)).join("\n\n"),
+    "admin-bible-verses"
+  );
+  questionList().replaceChildren();
+  part(content, "questions").forEach(question => addQuestionField(joined(question.title, question.text)));
+}
 
 function readAdminForm() {
-  const questions = defaultContent.questions.map((fallback, index) => {
-    const number = index + 1;
-    const titleField = $(`admin-question-${number}-title`);
-    const textField = firstExistingId(
-      `admin-question-${number}-prompt`,
-      `admin-question-${number}-text`
-    );
-
-    if (titleField && textField) {
-      return {
-        title: titleField.value.trim() || fallback.title,
-        text: textField.value.trim()
-      };
-    }
-
-    const value = getFieldValue(`admin-question-${number}`);
-    const parts = value.split(/\n\s*\n/);
-
-    return {
-      title: (parts.shift() || "").trim() || fallback.title,
-      text: parts.join("\n\n").trim()
-    };
-  });
-
-  // Read Bible verses: reference on one line, text on the next.
-  const versesText = getFieldValue("admin-bible-verses");
-
-  const verses = versesText
-    .split(/\n\s*\n/)
-    .map(block => {
-      const lines = block
-        .split("\n")
-        .map(line => line.trim())
-        .filter(Boolean);
-
-      if (lines.length < 2) return null;
-
-      return {
-        reference: lines[0],
-        text: lines.slice(1).join(" ")
-      };
-    })
-    .filter(Boolean);
-
   return {
     title: getFieldValue("admin-story-title"),
     subtitle: getFieldValue("admin-story-subtitle"),
-    story: getFieldValue("admin-story-content", "admin-story-text"),
-    questions,
-    verses
+    story: getFieldValue("admin-story-content"),
+    questions: [...questionList().querySelectorAll("textarea")]
+      .map(box => box.value.trim())
+      .filter(Boolean)
+      .map(text => ({ title: "", text })),
+    verses: blocksOf(getFieldValue("admin-bible-verses")).map(toVerse)
   };
 }
 
@@ -1100,19 +1005,6 @@ async function saveAdminContent(event) {
 
   const content = readAdminForm();
 
-  if (
-    !content.title ||
-    !content.story ||
-    content.questions.some(question => !question.title || !question.text)
-  ) {
-    showMessage(
-      messageElement,
-      "Complete the story title, story text, and all five question titles and prompts.",
-      "error"
-    );
-    return;
-  }
-
   const button = firstExistingId(
     "admin-save-btn",
     "admin-save-content-btn"
@@ -1131,6 +1023,7 @@ async function saveAdminContent(event) {
       }
     );
 
+    adminDirty = false;
     renderStoryAndQuestions(content);
     fillAdminForm(content);
 
@@ -1152,6 +1045,8 @@ async function saveAdminContent(event) {
 }
 
 const adminForm = $("admin-content-form");
+adminForm?.addEventListener("input", () => { adminDirty = true; });
+$("admin-add-question")?.addEventListener("click", () => { addQuestionField().focus(); adminDirty = true; });
 
 adminForm?.addEventListener("submit", saveAdminContent);
 
@@ -1168,6 +1063,7 @@ adminSaveButton?.addEventListener("click", event => {
 
 $("admin-reset-btn")?.addEventListener("click", async () => {
   if (!isAdmin()) return;
+  adminDirty = false;
   await loadAdminContent();
 });
 
@@ -1192,11 +1088,8 @@ function startStudyContentListener() {
 
       renderStoryAndQuestions(content);
 
-      // Do not overwrite the admin's form while they are editing.
-      if (
-        isAdmin() &&
-        !document.activeElement?.closest("#admin-editor")
-      ) {
+      // fillAdminForm leaves unsaved typing alone
+      if (isAdmin()) {
         fillAdminForm(content);
       }
     },

@@ -5,14 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#040b14">
-    <meta name="app-version" content="2027.01.02-2">
+    <meta name="app-version" content="2027.01.02-3">
     <meta name="description" content="St. Monica LK3C: Scripture, study, prayer and community at Lower Kabete Campus.">
     <title>Home | St. Monica LK3C</title>
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" type="image/png" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/apple-180.png">
 
-    <link rel="stylesheet" href="app.css?v=2027.01.02-2">
+    <link rel="stylesheet" href="app.css?v=2027.01.02-3">
 </head>
 <body class="page-home" data-page="home" data-section="home" data-protected>
     <script>
@@ -43,30 +43,33 @@
         <h1 class="visually-hidden">Home</h1>
 <section id="home" class="page-section active-section">
     <div class="section-container">
-        <div class="section-heading">
-            <span class="section-label">ST. MONICA LK3C</span>
-            <h2>Hello<span data-first-name></span></h2>
-        </div>
-        <ol class="index-list">
-            <li><a href="bible.html"><b>01</b><span><strong>Bible Library</strong></span><i data-lucide="arrow-up-right"></i></a></li>
-            <li><a href="study.html"><b>02</b><span><strong>Bible Study</strong></span><i data-lucide="arrow-up-right"></i></a></li>
-            <li><a href="reflections.html"><b>03</b><span><strong>Reflections</strong></span><i data-lucide="arrow-up-right"></i></a></li>
-            <li><a href="prayers.html"><b>04</b><span><strong>Prayer Room</strong></span><i data-lucide="arrow-up-right"></i></a></li>
-            <li><a href="community.html"><b>05</b><span><strong>Community</strong></span><i data-lucide="arrow-up-right"></i></a></li>
-            <li><a href="chat.html"><b>06</b><span><strong>Live Chat</strong></span><i data-lucide="arrow-up-right"></i></a></li>
-        </ol>
+        <header class="hero">
+            <div class="hero-orb" aria-hidden="true"><i></i><i></i><i></i><img src="assets/emblem.png" alt=""></div>
+            <p class="hero-date" id="hero-date"></p>
+            <h2><span id="hero-greeting">Hello</span><span data-first-name></span></h2>
+        </header>
+        <nav class="bento" aria-label="Sections">
+            <a class="tile wide feature" href="study.html"><i data-lucide="book-open"></i><small>This week</small><strong data-weekly-title>Bible Study</strong><b><i data-lucide="arrow-right"></i></b></a>
+            <a class="tile" href="bible.html"><i data-lucide="book"></i><strong>Bible Library</strong><small>73 books</small></a>
+            <a class="tile" href="prayers.html"><i data-lucide="hand-heart"></i><strong>Prayer Room</strong><small id="hero-rosary">Rosary</small></a>
+            <a class="tile" href="reflections.html"><i data-lucide="sparkles"></i><strong>Reflections</strong></a>
+            <a class="tile" href="community.html"><i data-lucide="users"></i><strong>Community</strong></a>
+            <a class="tile wide row" href="chat.html"><i data-lucide="messages-square"></i><strong>Live Chat</strong><span class="live" aria-hidden="true"></span></a>
+        </nav>
         <button type="button" class="install-button" hidden><i data-lucide="download"></i> Install app</button>
         <p class="install-help" hidden></p>
     </div>
 </section>
+
     </main>
 
     <div class="more-sheet" id="more-sheet" hidden><a href="reflections.html" data-nav="reflections"><i data-lucide="sparkles"></i><span>Reflections</span></a><a href="community.html" data-nav="community"><i data-lucide="users"></i><span>Community</span></a><a href="chat.html" data-nav="chat"><i data-lucide="messages-square"></i><span>Chat</span></a><a href="support.html" data-nav="support"><i data-lucide="heart"></i><span>Support</span></a><a href="account.html" data-nav="account"><i data-lucide="circle-user-round"></i><span>Account</span></a></div>
     <nav class="tabs" aria-label="Main"><a href="home.html" data-nav="home" aria-current="page"><i data-lucide="house"></i><span>Home</span></a><a href="bible.html" data-nav="bible"><i data-lucide="book"></i><span>Bible</span></a><a href="study.html" data-nav="study"><i data-lucide="book-open"></i><span>Study</span></a><a href="prayers.html" data-nav="prayers"><i data-lucide="hand-heart"></i><span>Prayer</span></a><button type="button" id="more-button" aria-expanded="false" aria-controls="more-sheet"><i data-lucide="menu"></i><span>More</span></button></nav>
 
     <script src="vendor/lucide.min.js"></script>
-    <script src="modern.js?v=2027.01.02-2" defer></script>
-    <script type="module" src="script.js?v=2027.01.02-2"></script>
-    <script type="module" src="app.js?v=2027.01.02-2"></script>
+    <script src="modern.js?v=2027.01.02-3" defer></script>
+    <script type="module" src="script.js?v=2027.01.02-3"></script>
+    <script type="module" src="app.js?v=2027.01.02-3"></script>
+    <script type="module" src="home.js?v=2027.01.02-3"></script>
 </body>
 </html>

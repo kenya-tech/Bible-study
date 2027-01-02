@@ -1,17 +1,18 @@
 <section id="home" class="page-section active-section">
     <div class="section-container">
-        <div class="section-heading">
-            <span class="section-label">ST. MONICA LK3C</span>
-            <h2>Hello<span data-first-name></span></h2>
-        </div>
-        <ol class="index-list">
-            <li><a href="bible.html"><b>01</b><span><strong>Bible Library</strong></span><i data-lucide="arrow-up-right"></i></a></li>
-            <li><a href="study.html"><b>02</b><span><strong>Bible Study</strong></span><i data-lucide="arrow-up-right"></i></a></li>
-            <li><a href="reflections.html"><b>03</b><span><strong>Reflections</strong></span><i data-lucide="arrow-up-right"></i></a></li>
-            <li><a href="prayers.html"><b>04</b><span><strong>Prayer Room</strong></span><i data-lucide="arrow-up-right"></i></a></li>
-            <li><a href="community.html"><b>05</b><span><strong>Community</strong></span><i data-lucide="arrow-up-right"></i></a></li>
-            <li><a href="chat.html"><b>06</b><span><strong>Live Chat</strong></span><i data-lucide="arrow-up-right"></i></a></li>
-        </ol>
+        <header class="hero">
+            <div class="hero-orb" aria-hidden="true"><i></i><i></i><i></i><img src="assets/emblem.png" alt=""></div>
+            <p class="hero-date" id="hero-date"></p>
+            <h2><span id="hero-greeting">Hello</span><span data-first-name></span></h2>
+        </header>
+        <nav class="bento" aria-label="Sections">
+            <a class="tile wide feature" href="study.html"><i data-lucide="book-open"></i><small>This week</small><strong data-weekly-title>Bible Study</strong><b><i data-lucide="arrow-right"></i></b></a>
+            <a class="tile" href="bible.html"><i data-lucide="book"></i><strong>Bible Library</strong><small>73 books</small></a>
+            <a class="tile" href="prayers.html"><i data-lucide="hand-heart"></i><strong>Prayer Room</strong><small id="hero-rosary">Rosary</small></a>
+            <a class="tile" href="reflections.html"><i data-lucide="sparkles"></i><strong>Reflections</strong></a>
+            <a class="tile" href="community.html"><i data-lucide="users"></i><strong>Community</strong></a>
+            <a class="tile wide row" href="chat.html"><i data-lucide="messages-square"></i><strong>Live Chat</strong><span class="live" aria-hidden="true"></span></a>
+        </nav>
         <button type="button" class="install-button" hidden><i data-lucide="download"></i> Install app</button>
         <p class="install-help" hidden></p>
     </div>
